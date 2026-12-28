@@ -14,10 +14,13 @@
       <div class="panel">
         <div class="panel-header">
           <h2>Эффекты зелий</h2>
-          <label class="pure-toggle" title="Не смешивать положительные и отрицательные эффекты">
-            <input type="checkbox" id="pure-toggle" checked />
-            <span>Чистые зелья</span>
-          </label>
+          <div class="panel-header-right">
+            <button id="reset-effects-btn" class="reset-btn" type="button" style="display: none;">Сбросить</button>
+            <label class="pure-toggle" title="Не смешивать положительные и отрицательные эффекты">
+              <input type="checkbox" id="pure-toggle" checked />
+              <span>Чистые зелья</span>
+            </label>
+          </div>
         </div>
         <div id="effects-grid" class="effects-grid"></div>
       </div>

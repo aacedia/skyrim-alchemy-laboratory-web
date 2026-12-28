@@ -72,9 +72,19 @@
     });
   }
 
+  function bindResetEffects() {
+    const btn = document.getElementById("reset-effects-btn");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      state.selectedEffects.clear();
+      renderAll();
+    });
+  }
+
   // Старт
   bindPureToggle();
   bindOnlySelectedToggle();
   bindIngredientsSearch();
+  bindResetEffects();
   renderAll();
 })();

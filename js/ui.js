@@ -25,6 +25,12 @@
   function renderEffectsGrid(state) {
     effectsGrid.innerHTML = "";
 
+    // Показываем кнопку "Сбросить" только если есть выбранные эффекты
+    const resetBtn = document.getElementById("reset-effects-btn");
+    if (resetBtn) {
+      resetBtn.style.display = state.selectedEffects.size > 0 ? "" : "none";
+    }
+
     const allEffects = window.Alchemy.sort.getSortedEffectIds();
     const greenAllAddable = state.selectedEffects.size === 2;
 
