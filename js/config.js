@@ -72,6 +72,41 @@
     return null;
   }
 
+  // ---------- Иконки эффектов ----------
+  // Возвращает путь к иконке или null.
+  // Приоритет: специфичные иконки (septim, book, shield, sword).
+  function getIcon(effId) {
+    // Fortify Barter -> септим
+    if (/FortifyBarter/i.test(effId)) return "img/septim.png";
+
+    // Школы магии -> книга
+    if (/FortifyAlteration|FortifyConjuration|FortifyRestoration|FortifyIllusion|FortifyDestruction/i.test(effId)) {
+      return "img/book.png";
+    }
+
+    // Resist * и Fortify Armor Rating -> щит
+    if (/^MAG_AlchResist|FortifyArmorRating/i.test(effId)) {
+      return "img/shield.png";
+    }
+
+    // Боевые навыки -> меч
+    if (/FortifyBlock|FortifyPowerAttacks|FortifyTwoHanded|FortifyOneHanded|FortifyUnarmed|FortifyMarksman/i.test(effId)) {
+      return "img/sword.png";
+    }
+
+    // Скрытность -> stealth
+    if (/^MAG_AlchMuffle$|^MAG_AlchInvisibillity$|FortifySneak|FortifyPickpocket|FortifyLockpicking/i.test(effId)) {
+      return "img/stealth.png";
+    }
+
+    // Утилитарные -> utility
+    if (/^MAG_AlchCureDisease$|^MAG_AlchBecomeEthereal$|FortifyCarryWeight|FortifyShouts|FortifyMovementSpeed|^MAG_AlchWaterbreathing$|^MAG_AlchWaterWalking$/i.test(effId)) {
+      return "img/utility.png";
+    }
+
+    return null;
+  }
+
   window.Alchemy = window.Alchemy || {};
   window.Alchemy.config = {
     EFFECTS,
@@ -81,5 +116,6 @@
     isPositiveEffect,
     getPriority,
     getResourceType,
+    getIcon,
   };
 })();

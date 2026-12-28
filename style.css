@@ -369,3 +369,18 @@ body {
 .resource-stamina {
   background: #4caf50; /* зелёный */
 }
+
+/* Иконка эффекта справа (septim, book, shield, sword) */
+.effect-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.effect-btn.active .effect-icon,
+.effect-btn.addable .effect-icon {
+  opacity: 1;
+}

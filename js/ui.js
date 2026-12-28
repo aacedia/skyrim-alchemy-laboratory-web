@@ -11,6 +11,7 @@
     isNegativeEffect,
     getPriority,
     getResourceType,
+    getIcon,
   } = window.Alchemy.config;
   const { findCombos } = window.Alchemy.combos;
 
@@ -58,11 +59,17 @@
       const isGreen = isAddablePair || (greenAllAddable && isTripleOnly);
       const isTripleOnlyStyled = isTripleOnly && !greenAllAddable;
 
-      // Кружок ресурса (health / magicka / stamina) — справа, вместо счётчика
-      const resource = getResourceType(effId);
-      const dot = resource
-        ? `<span class="resource-dot resource-${resource}" title="${resource}"></span>`
-        : "";
+      // Иконка эффекта (septim / book / shield / sword) или кружок ресурса
+      const icon = getIcon(effId);
+      let rightEl = "";
+      if (icon) {
+        rightEl = `<img class="effect-icon" src="${icon}" alt="" />`;
+      } else {
+        const resource = getResourceType(effId);
+        if (resource) {
+          rightEl = `<span class="resource-dot resource-${resource}" title="${resource}"></span>`;
+        }
+      }
 
       const btn = document.createElement("button");
       btn.className =
@@ -74,7 +81,7 @@
         (isDisabled ? " disabled" : "");
       btn.innerHTML = `
         <span class="effect-label">${EFFECTS[effId]}</span>
-        ${dot}
+        ${rightEl}
       `;
       if (isDisabled) {
         btn.title = `Нет связок с выбранными эффектами (ингредиентов: ${count})`;
