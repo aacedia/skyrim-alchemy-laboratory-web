@@ -250,9 +250,11 @@
         .join("");
 
       const price = combo.reduce((s, ing) => s + ing.value, 0);
+      const icon = favorites.getPotionIcon(combo);
 
       card.innerHTML = `
         <div class="combo-header">
+          <img class="potion-icon" src="${icon}" alt="" />
           <span class="ing-names">${combo.map((i) => i.name).join(" + ")}</span>
           <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
         </div>

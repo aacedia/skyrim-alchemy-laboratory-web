@@ -1,15 +1,19 @@
 // js/favorites.js
-// Хранение избранных связок в localStorage.
+// Хранение избранных связок в localStorage + иконки зелий.
 
 (function () {
   "use strict";
 
   const STORAGE_KEY = "alchemy_favorites";
 
+  // Количество доступных иконок: img/potion1.jpg ... img/potion9.jpg
+  const POTION_ICON_COUNT = 9;
+
   // favorites: Set<string> — ключи связок
   // Ключ связки: отсортированные FormID через "|"
   let favorites = new Set();
 
+  // ---------- localStorage ----------
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -32,6 +36,7 @@
     }
   }
 
+  // ---------- Ключ связки ----------
   /**
    * Ключ связки — отсортированные FormID через "|".
    * @param {Array} combo — массив ингредиентов
@@ -44,6 +49,7 @@
       .join("|");
   }
 
+  // ---------- Избранное ----------
   function isFavorite(combo) {
     return favorites.has(comboKey(combo));
   }
@@ -97,6 +103,42 @@
     return result;
   }
 
+  // ---------- Иконка зелья (по хешу комбинации) ----------
+  /**
+   * Простой детерминированный хеш строки (djb2).
+   * @param {string} str
+   * @returns {number}
+   */
+  function hashString(str) {
+    let hash = 5381;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) + hash) + str.charCodeAt(i);
+      hash = hash | 0; // 32-битное целое
+    }
+    return Math.abs(hash);
+  }
+
+  /**
+   * Индекс иконки для комбинации (0..POTION_ICON_COUNT-1).
+   * Одинаковый набор ингредиентов → одинаковый индекс.
+   * @param {Array} combo — массив ингредиентов
+   * @returns {number}
+   */
+  function getPotionIconIndex(combo) {
+    const key = comboKey(combo);
+    return hashString(key) % POTION_ICON_COUNT;
+  }
+
+  /**
+   * Путь к иконке для комбинации.
+   * @param {Array} combo
+   * @returns {string}
+   */
+  function getPotionIcon(combo) {
+    return `img/potion${getPotionIconIndex(combo) + 1}.jpg`;
+  }
+
+  // ---------- Инициализация ----------
   load();
 
   window.Alchemy = window.Alchemy || {};
@@ -106,5 +148,8 @@
     toggleFavorite,
     getFavoriteIngredientFormIds,
     getFavoriteCombos,
+    getPotionIconIndex,
+    getPotionIcon,
+    POTION_ICON_COUNT,
   };
 })();

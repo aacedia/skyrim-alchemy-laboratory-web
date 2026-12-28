@@ -462,3 +462,17 @@ body {
   border-color: var(--red);
   background: rgba(224, 82, 82, 0.08);
 }
+
+/* Иконка зелья в карточке "Мои зелья" */
+.potion-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* В "Моих зельях" заголовок карточки — иконка + название + цена */
+.combo-card .combo-header {
+  align-items: center;
+}
