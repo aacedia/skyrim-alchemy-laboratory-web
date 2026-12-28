@@ -4,8 +4,14 @@
 (function () {
   "use strict";
 
-  const { EFFECTS, INGREDIENTS, effectToIngredients, isNegativeEffect } =
-    window.Alchemy.config;
+  const {
+    EFFECTS,
+    INGREDIENTS,
+    effectToIngredients,
+    isNegativeEffect,
+    getPriority,
+    getResourceType,
+  } = window.Alchemy.config;
   const { findCombos } = window.Alchemy.combos;
 
   // DOM
@@ -19,9 +25,20 @@
     effectsGrid.innerHTML = "";
 
     const allEffects = Object.keys(EFFECTS).sort((a, b) => {
+      const prioA = getPriority(a);
+      const prioB = getPriority(b);
+
+      // Приоритетные — раньше; сравниваем индексы напрямую.
+      if (prioA !== prioB) {
+        return prioA - prioB;
+      }
+
+      // Дальше — по знаку: положительные, потом отрицательные
       const negA = isNegativeEffect(a);
       const negB = isNegativeEffect(b);
       if (negA !== negB) return negA ? 1 : -1;
+
+      // Внутри группы — по алфавиту
       return EFFECTS[a].localeCompare(EFFECTS[b]);
     });
 
@@ -38,9 +55,14 @@
       const isNegative = isNegativeEffect(effId);
       const isDisabled = !isSelected && state.incompatibleEffects.has(effId);
 
-      // Если выбрано 2 эффекта — triple-only тоже зелёный
       const isGreen = isAddablePair || (greenAllAddable && isTripleOnly);
       const isTripleOnlyStyled = isTripleOnly && !greenAllAddable;
+
+      // Кружок ресурса (health / magicka / stamina) — справа, вместо счётчика
+      const resource = getResourceType(effId);
+      const dot = resource
+        ? `<span class="resource-dot resource-${resource}" title="${resource}"></span>`
+        : "";
 
       const btn = document.createElement("button");
       btn.className =
@@ -51,8 +73,8 @@
         (isNegative ? " negative" : "") +
         (isDisabled ? " disabled" : "");
       btn.innerHTML = `
-        <span>${EFFECTS[effId]}</span>
-        <span class="count">${count}</span>
+        <span class="effect-label">${EFFECTS[effId]}</span>
+        ${dot}
       `;
       if (isDisabled) {
         btn.title = `Нет связок с выбранными эффектами (ингредиентов: ${count})`;

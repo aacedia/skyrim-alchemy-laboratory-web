@@ -17,6 +17,26 @@
     }
   }
 
+  // Приоритетные эффекты — идут первыми в сетке, в указанном порядке.
+  const PRIORITY_EFFECT_IDS = [
+    "MAG_AlchRestoreHealth",
+    "MAG_AlchRestoreStamina",
+    "MAG_AlchRestoreMagicka",
+    "MAG_AlchCureDisease",
+    "MAG_AlchBecomeEthereal",
+  ];
+
+  const PRIORITY_ORDER = {};
+  PRIORITY_EFFECT_IDS.forEach((id, idx) => {
+    PRIORITY_ORDER[id] = idx;
+  });
+
+  function getPriority(effId) {
+    return PRIORITY_ORDER[effId] !== undefined
+      ? PRIORITY_ORDER[effId]
+      : Number.MAX_SAFE_INTEGER;
+  }
+
   // Отрицательные эффекты — показываем в конце сетки, красноватым
   const NEGATIVE_EFFECT_PATTERNS = [
     /Damage/i,
@@ -36,9 +56,20 @@
   function isNegativeEffect(effId) {
     return NEGATIVE_EFFECT_PATTERNS.some((re) => re.test(effId));
   }
-  
+
   function isPositiveEffect(effId) {
     return !isNegativeEffect(effId);
+  }
+
+  // ---------- Классификация по ресурсу ----------
+  // Возвращает "health" | "magicka" | "stamina" | null
+  // Распространяется на Restore / Fortify / Regeneration / Damage / Ravage /
+  // Weakness / Lingering Damage — по ключевому слову в ID.
+  function getResourceType(effId) {
+    if (/Health|HealRate/i.test(effId)) return "health";
+    if (/Magicka/i.test(effId)) return "magicka";
+    if (/Stamina/i.test(effId)) return "stamina";
+    return null;
   }
 
   window.Alchemy = window.Alchemy || {};
@@ -48,5 +79,7 @@
     effectToIngredients,
     isNegativeEffect,
     isPositiveEffect,
+    getPriority,
+    getResourceType,
   };
 })();
