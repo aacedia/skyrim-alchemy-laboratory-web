@@ -1,3 +1,44 @@
+/* ============================================================
+   "Мои зелья" — избранные связки
+   ============================================================ */
+
+/* Заголовок "Мои зелья" — кнопка-аккордеон */
+#favorites-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+#favorites-toggle:hover {
+  color: var(--text);
+}
+
+#favorites-chevron {
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: transform 0.15s ease;
+  user-select: none;
+}
+
+#favorites-toggle[aria-expanded="true"] #favorites-chevron {
+  transform: rotate(90deg);
+}
+
+/* Свёрнутый список "Мои зелья" */
+#favorites-list.collapsed {
+  display: none;
+}
+
 /* Обёртка карточки зелья: фон и рамка охватывают и карточку, и кнопки */
 .fav-item {
   display: flex;
@@ -19,10 +60,10 @@
   position: relative;
 }
 
+/* Правая колонка с кнопками — внутри рамки */
 .fav-order-btns {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
   gap: 4px;
   padding: 8px 6px;
@@ -36,7 +77,7 @@
   flex-direction: column;
   gap: 4px;
   align-items: center;
-  margin: auto 0; /* центрирует по вертикали */
+  margin: auto 0;
 }
 
 /* Кнопка ★ — внизу */
@@ -44,6 +85,7 @@
   margin-top: auto;
 }
 
+/* Кнопки в правой колонке */
 .fav-order-btns button {
   width: 22px;
   height: 22px;
@@ -81,30 +123,56 @@
   border-color: var(--accent);
 }
 
-/* Поле названия зелья — первая строка карточки */
-.combo-card .potion-name-input {
-  width: 100%;
-  margin-top: 0;
-  margin-bottom: 6px;
-  background: var(--panel);
-  border: 1px solid var(--border);
+/* Строка заголовка: иконка + название + цена */
+.potion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.potion-title-row .potion-icon {
+  flex-shrink: 0;
+}
+
+.potion-title-row .price {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Название зелья — как текст, пока не наведёшь/не в фокусе */
+.potion-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: 6px;
-  color: var(--text);
-  font-size: 0.82rem;
-  padding: 5px 8px;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 4px 6px;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.combo-card .potion-name-input::placeholder {
-  color: var(--muted);
+/* При наведении — лёгкая рамка/фон, намёк на редактируемость */
+.potion-name-input:hover {
+  border-color: var(--border);
+  background: var(--panel);
 }
 
-.combo-card .potion-name-input:focus {
+/* В фокусе — акцентная рамка */
+.potion-name-input:focus {
   border-color: var(--accent);
+  background: var(--panel);
 }
 
-/* Иконка зелья в карточке "Мои зелья" */
+.potion-name-input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* Иконка зелья */
 .potion-icon {
   display: block;
   width: 28px;
@@ -113,39 +181,9 @@
   flex-shrink: 0;
 }
 
-/* Заголовок "Мои зелья" — кнопка-аккордеон */
-#favorites-toggle {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--accent);
-  font-size: 1.1rem;
+/* Ингредиенты в "Моих зельях" — отдельная строка */
+.fav-item .ing-names {
   font-weight: 600;
-  cursor: pointer;
-  padding: 0 0 8px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-#favorites-toggle:hover {
-  color: var(--text);
-}
-
-#favorites-chevron {
-  color: var(--muted);
-  font-size: 0.9rem;
-  transition: transform 0.15s ease;
-  user-select: none;
-}
-
-#favorites-toggle[aria-expanded="true"] #favorites-chevron {
-  transform: rotate(90deg);
-}
-
-/* Свёрнутый список "Мои зелья" */
-#favorites-list.collapsed {
-  display: none;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
 }

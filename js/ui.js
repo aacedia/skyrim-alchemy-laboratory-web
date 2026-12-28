@@ -250,12 +250,12 @@
       const card = document.createElement("div");
       card.className = "combo-card";
       card.innerHTML = `
-        <input class="potion-name-input" type="text" value="${escapeHtml(potionName)}" placeholder="Название зелья" />
-        <div class="combo-header">
+        <div class="potion-title-row">
           <img class="potion-icon" src="${icon}" alt="" />
-          <span class="ing-names">${combo.map((ing) => ing.name).join(" + ")}</span>
+          <input class="potion-name-input" type="text" value="${escapeHtml(potionName)}" placeholder="Название зелья" />
           <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
         </div>
+        <div class="ing-names">${combo.map((ing) => ing.name).join(" + ")}</div>
         <div class="combo-effects">${effectsChips}</div>
       `;
 
@@ -263,9 +263,16 @@
       const nameInput = card.querySelector(".potion-name-input");
       nameInput.addEventListener("change", () => {
         favorites.setPotionName(combo, nameInput.value);
+        // Если поле пустое — вернём значение по умолчанию (Potion N)
+        nameInput.value = favorites.getPotionName(combo, i);
       });
       nameInput.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter") nameInput.blur();
+        if (ev.key === "Escape") {
+          // Отмена редактирования — вернуть сохранённое значение
+          nameInput.value = favorites.getPotionName(combo, i);
+          nameInput.blur();
+        }
       });
       nameInput.addEventListener("click", (ev) => ev.stopPropagation());
 
