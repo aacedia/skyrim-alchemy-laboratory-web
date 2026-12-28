@@ -1,5 +1,5 @@
 // js/ui.js
-// Рендер: сетка эффектов, ингредиенты, комбинации.
+// Рендер: сетка эффектов, ингредиенты, комбинации, мои зелья.
 
 (function () {
   "use strict";
@@ -12,13 +12,14 @@
     getResourceType,
     getIcon,
   } = window.Alchemy.config;
-  const { findCombos } = window.Alchemy.combos;
+  const { findCombos, getComboEffects } = window.Alchemy.combos;
   const favorites = window.Alchemy.favorites;
 
   // DOM
   const effectsGrid = document.getElementById("effects-grid");
   const ingredientsListEl = document.getElementById("ingredients-list");
   const combinationsListEl = document.getElementById("combinations-list");
+  const favoritesListEl = document.getElementById("favorites-list");
 
   // ---------- Сетка эффектов ----------
   function renderEffectsGrid(state) {
@@ -191,7 +192,7 @@
       favBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
         favorites.toggleFavorite(combo);
-        // Перерисовываем, чтобы обновить и карточку, и звёздочки у ингредиентов
+        renderFavorites(state);
         renderCombinations(state);
         renderIngredients(state);
       });
@@ -200,11 +201,70 @@
     }
   }
 
+  // ---------- Мои зелья (избранные связки) ----------
+  function renderFavorites(state) {
+    favoritesListEl.innerHTML = "";
+
+    const favCombos = favorites.getFavoriteCombos();
+
+    if (favCombos.length === 0) {
+      favoritesListEl.innerHTML =
+        "<em>Пока ничего не добавлено в избранное</em>";
+      return;
+    }
+
+    // Сортируем по цене (дешёвые сверху)
+    favCombos.sort((a, b) => {
+      const priceA = a.reduce((s, ing) => s + ing.value, 0);
+      const priceB = b.reduce((s, ing) => s + ing.value, 0);
+      return priceA - priceB;
+    });
+
+    for (const combo of favCombos) {
+      const card = document.createElement("div");
+      card.className = "combo-card";
+
+      const comboEffects = getComboEffects(combo);
+
+      const effectsChips = [...comboEffects]
+        .sort((a, b) => (EFFECTS[a] || a).localeCompare(EFFECTS[b] || b))
+        .map((effId) => {
+          const isSelected = state.selectedEffects.has(effId);
+          const name = EFFECTS[effId] || effId;
+          return `<span class="effect-chip ${isSelected ? "match" : ""}">${name}</span>`;
+        })
+        .join("");
+
+      const price = combo.reduce((s, ing) => s + ing.value, 0);
+
+      card.innerHTML = `
+        <div class="combo-header">
+          <span class="ing-names">${combo.map((i) => i.name).join(" + ")}</span>
+          <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
+        </div>
+        <div class="combo-effects">${effectsChips}</div>
+        <button class="fav-btn active" type="button" title="Убрать из избранного">★</button>
+      `;
+
+      const favBtn = card.querySelector(".fav-btn");
+      favBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        favorites.toggleFavorite(combo);
+        renderFavorites(state);
+        renderCombinations(state);
+        renderIngredients(state);
+      });
+
+      favoritesListEl.appendChild(card);
+    }
+  }
+
   // ---------- Общий рендер ----------
   function renderAll(state) {
     renderEffectsGrid(state);
     renderIngredients(state);
     renderCombinations(state);
+    renderFavorites(state);
   }
 
   window.Alchemy = window.Alchemy || {};
@@ -212,6 +272,7 @@
     renderEffectsGrid,
     renderIngredients,
     renderCombinations,
+    renderFavorites,
     renderAll,
   };
 })();

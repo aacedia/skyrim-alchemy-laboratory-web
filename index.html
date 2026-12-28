@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skyrim Alchemy Calculator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
   <main class="layout">
     <section class="col-left">
@@ -38,6 +36,13 @@
 
     <section class="col-right">
       <div class="panel">
+        <h2>Мои зелья</h2>
+        <div id="favorites-list" class="combinations-list">
+          <em>Пока ничего не добавлено в избранное</em>
+        </div>
+      </div>
+
+      <div class="panel">
         <h2>Комбинации (3 ингредиента)</h2>
         <div id="combinations-list" class="combinations-list">
           <em>Выберите хотя бы один эффект</em>
@@ -57,5 +62,4 @@
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
-
 </html>
