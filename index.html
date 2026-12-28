@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skyrim Alchemy Calculator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="layout">
     <section class="col-left">
-		<div class="panel">
-			<div class="panel-header">
-			  <h2>Эффекты зелий</h2>
-			  <label class="pure-toggle" title="Не смешивать положительные и отрицательные эффекты">
-				<input type="checkbox" id="pure-toggle" checked />
-				<span>Чистые зелья</span>
-			  </label>
-			</div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Эффекты зелий</h2>
+          <label class="pure-toggle" title="Не смешивать положительные и отрицательные эффекты">
+            <input type="checkbox" id="pure-toggle" checked />
+            <span>Чистые зелья</span>
+          </label>
+        </div>
         <div id="effects-grid" class="effects-grid"></div>
       </div>
 
@@ -47,7 +49,9 @@
   <script src="js/cache.js"></script>
   <script src="js/combos.js"></script>
   <script src="js/analysis.js"></script>
+  <script src="js/sort.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

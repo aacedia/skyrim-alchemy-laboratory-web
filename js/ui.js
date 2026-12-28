@@ -11,7 +11,6 @@
     isNegativeEffect,
     getResourceType,
     getIcon,
-    getSortGroup,
   } = window.Alchemy.config;
   const { findCombos } = window.Alchemy.combos;
 
@@ -25,19 +24,8 @@
   function renderEffectsGrid(state) {
     effectsGrid.innerHTML = "";
 
-    const allEffects = Object.keys(EFFECTS).sort((a, b) => {
-      const groupA = getSortGroup(a);
-      const groupB = getSortGroup(b);
-      if (groupA !== groupB) return groupA - groupB;
-
-      // Внутри группы — положительные раньше отрицательных
-      const negA = isNegativeEffect(a);
-      const negB = isNegativeEffect(b);
-      if (negA !== negB) return negA ? 1 : -1;
-
-      // Внутри — по алфавиту
-      return EFFECTS[a].localeCompare(EFFECTS[b]);
-    });
+    // Сортировка — из js/sort.js (жёстко заданный порядок)
+    const allEffects = window.Alchemy.sort.getSortedEffectIds();
 
     // При 2 выбранных эффектах все добавляемые третьи — зелёные
     // (и через пару, и через тройку).
@@ -55,8 +43,8 @@
       const isGreen = isAddablePair || (greenAllAddable && isTripleOnly);
       const isTripleOnlyStyled = isTripleOnly && !greenAllAddable;
 
-      // Иконка эффекта (septim / book / shield / sword / stealth / utility)
-      // или кружок ресурса (health / magicka / stamina) — справа, вместо счётчика
+      // Иконка эффекта (septim / book / shield / sword / stealth / utility
+      // / ghost / boot / backpack) или кружок ресурса (health / magicka / stamina)
       const icon = getIcon(effId);
       let rightEl = "";
       if (icon) {
