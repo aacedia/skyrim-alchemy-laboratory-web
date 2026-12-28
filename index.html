@@ -23,11 +23,14 @@
       </div>
 
       <div class="panel">
-        <button id="ingredients-toggle" class="toggle-btn" type="button" aria-expanded="false">
-          <span>Ингредиенты с выбранными эффектами</span>
-          <span class="chevron">▸</span>
-        </button>
-        <div id="ingredients-list" class="ingredients-list collapsed">
+        <div class="panel-header">
+          <h2>Ингредиенты</h2>
+          <label class="pure-toggle only-selected-label" title="Показывать только ингредиенты с выбранными эффектами">
+            <input type="checkbox" id="only-selected-toggle" />
+            <span>Только с выбранными эффектами</span>
+          </label>
+        </div>
+        <div id="ingredients-list" class="ingredients-list">
           <em>Выберите хотя бы один эффект</em>
         </div>
       </div>

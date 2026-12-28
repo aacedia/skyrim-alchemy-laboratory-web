@@ -94,33 +94,6 @@ body {
   border-color: var(--accent);
 }
 
-/* Кнопка-аккордеон для ингредиентов */
-.toggle-btn {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--accent);
-  font-size: 1.05rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0 0 8px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-.toggle-btn .chevron {
-  transition: transform 0.15s ease;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-.toggle-btn[aria-expanded="true"] .chevron {
-  transform: rotate(90deg);
-}
-
 /* Ингредиенты */
 .ingredients-list {
   margin-top: 12px;
@@ -129,15 +102,12 @@ body {
   gap: 8px;
 }
 
-.ingredients-list.collapsed {
-  display: none;
-}
-
 .ingredient-card {
   background: var(--panel-2);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 12px;
+  position: relative;
 }
 
 .ingredient-card .name {
@@ -184,6 +154,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 12px;
+  position: relative;
 }
 
 .combo-card .combo-header {
@@ -199,6 +170,11 @@ body {
   font-weight: 600;
   font-size: 0.85rem;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  height: 14px;
 }
 
 .combo-card .ing-names {
@@ -215,14 +191,10 @@ body {
 
 .muted { color: var(--muted); }
 
-/* Эффект, который можно добавить третьим */
+/* Эффект, который можно добавить */
 .effect-btn.addable {
   border-color: var(--green);
   box-shadow: inset 0 0 0 1px var(--green);
-}
-
-.effect-btn.addable .count {
-  margin-left: auto;
 }
 
 /* Отрицательные эффекты — приглушённый красноватый оттенок */
@@ -247,7 +219,7 @@ body {
   color: #d9a0a0;
 }
 
-/* Эффект, с которым нет связок (выбран 1 эффект) — серый, приглушённый */
+/* Эффект, с которым нет связок — серый */
 .effect-btn.disabled {
   opacity: 0.4;
   border-color: var(--border);
@@ -259,17 +231,12 @@ body {
   opacity: 0.55;
 }
 
-.effect-btn.disabled .count {
-  opacity: 0.6;
-}
-
-/* Если серый эффект ещё и отрицательный — оставляем серым, но с лёгким красным оттенком */
 .effect-btn.disabled.negative {
   color: #8a6a6a;
   border-color: var(--border);
 }
 
-/* Эффект, который можно добавить только тройкой ингредиентов — обычный белый */
+/* Эффект, который можно добавить только тройкой — обычный белый */
 .effect-btn.triple-only {
   border-color: var(--border);
   color: var(--text);
@@ -279,7 +246,6 @@ body {
   border-color: var(--accent);
 }
 
-/* Если эффект отрицательный и triple-only — оставляем красноватым */
 .effect-btn.triple-only.negative {
   border-color: #5a2a2a;
   color: #d9a0a0;
@@ -290,10 +256,10 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 8px;
 }
 
 .panel-header h2 {
@@ -322,16 +288,23 @@ body {
   color: var(--text);
 }
 
-/* Иконка септима в цене */
-.combo-card .price {
+/* Чекбокс "Только с выбранными эффектами" — виден всегда */
+.only-selected-label {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  line-height: 1;
-  height: 14px; /* высота иконки — чтобы строка не была выше */
-  font-size: 0.85rem;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
 }
 
+.only-selected-label:hover {
+  color: var(--text);
+}
+
+/* Иконка септима в цене */
 .septim-icon {
   display: block;
   width: 14px;
@@ -359,18 +332,18 @@ body {
 }
 
 .resource-health {
-  background: #e05252; /* красный */
+  background: #e05252;
 }
 
 .resource-magicka {
-  background: #4a90e2; /* синий */
+  background: #4a90e2;
 }
 
 .resource-stamina {
-  background: #4caf50; /* зелёный */
+  background: #4caf50;
 }
 
-/* Иконка эффекта справа (septim, book, shield, sword) */
+/* Иконка эффекта справа */
 .effect-icon {
   display: block;
   width: 16px;
@@ -383,11 +356,6 @@ body {
 .effect-btn.active .effect-icon,
 .effect-btn.addable .effect-icon {
   opacity: 1;
-}
-
-/* Карточка комбинации — относительное позиционирование для звёздочки */
-.combo-card {
-  position: relative;
 }
 
 /* Кнопка-звёздочка в правом нижнем углу карточки комбинации */
@@ -422,10 +390,6 @@ body {
 }
 
 /* Звёздочка в карточке ингредиента (некликабельная) */
-.ingredient-card {
-  position: relative;
-}
-
 .ingredient-card .fav-mark {
   position: absolute;
   right: 8px;
@@ -435,4 +399,14 @@ body {
   pointer-events: none;
   line-height: 1;
   text-shadow: 0 0 4px rgba(212, 175, 55, 0.5);
+}
+
+/* Избранный ингредиент — слабая золотистая рамка */
+.ingredient-card.favorite {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.18);
+}
+
+.ingredient-card.favorite:hover {
+  border-color: rgba(212, 175, 55, 0.8);
 }

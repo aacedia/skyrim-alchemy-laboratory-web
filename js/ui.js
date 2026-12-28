@@ -1,5 +1,5 @@
 // js/ui.js
-// Рендер: сетка эффектов, ингредиенты, комбинации, аккордеон.
+// Рендер: сетка эффектов, ингредиенты, комбинации.
 
 (function () {
   "use strict";
@@ -18,7 +18,6 @@
   // DOM
   const effectsGrid = document.getElementById("effects-grid");
   const ingredientsListEl = document.getElementById("ingredients-list");
-  const ingredientsToggle = document.getElementById("ingredients-toggle");
   const combinationsListEl = document.getElementById("combinations-list");
 
   // ---------- Сетка эффектов ----------
@@ -79,28 +78,39 @@
   // ---------- Ингредиенты ----------
   function renderIngredients(state) {
     ingredientsListEl.innerHTML = "";
-    if (state.selectedEffects.size === 0) {
+
+    const onlySelected = !!state.onlySelectedIngredients;
+
+    if (onlySelected && state.selectedEffects.size === 0) {
       ingredientsListEl.innerHTML = "<em>Выберите хотя бы один эффект</em>";
       return;
     }
 
-    const matched = INGREDIENTS.filter((ing) =>
-      ing.effects.some((e) => state.selectedEffects.has(e))
-    ).sort((a, b) => a.name.localeCompare(b.name));
+    let matched;
+    if (onlySelected) {
+      matched = INGREDIENTS.filter((ing) =>
+        ing.effects.some((e) => state.selectedEffects.has(e))
+      );
+    } else {
+      matched = INGREDIENTS.slice();
+    }
+
+    const favFormIds = favorites.getFavoriteIngredientFormIds();
+
+    // Сортировка: сначала избранные, потом остальные; внутри — по алфавиту
+    matched.sort((a, b) => {
+      const favA = favFormIds.has(a.formId);
+      const favB = favFormIds.has(b.formId);
+      if (favA !== favB) return favA ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
 
     if (matched.length === 0) {
-      ingredientsListEl.innerHTML =
-        "<em>Нет ингредиентов с выбранными эффектами</em>";
+      ingredientsListEl.innerHTML = "<em>Нет ингредиентов</em>";
       return;
     }
 
-    // FormID ингредиентов, входящих в избранные связки
-    const favFormIds = favorites.getFavoriteIngredientFormIds();
-
     for (const ing of matched) {
-      const card = document.createElement("div");
-      card.className = "ingredient-card";
-
       const effectChips = ing.effects
         .map((effId) => {
           const isMatch = state.selectedEffects.has(effId);
@@ -114,6 +124,8 @@
         ? `<span class="fav-mark" title="Входит в избранную связку">★</span>`
         : "";
 
+      const card = document.createElement("div");
+      card.className = "ingredient-card" + (isFav ? " favorite" : "");
       card.innerHTML = `
         <div class="name">${ing.name}</div>
         <div class="meta">FormID: ${ing.formId} · Цена: ${ing.value}</div>
@@ -188,21 +200,6 @@
     }
   }
 
-  // ---------- Аккордеон ингредиентов ----------
-  function applyIngredientsVisibility(expanded) {
-    if (expanded) {
-      ingredientsListEl.classList.remove("collapsed");
-      ingredientsToggle.setAttribute("aria-expanded", "true");
-    } else {
-      ingredientsListEl.classList.add("collapsed");
-      ingredientsToggle.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  function bindIngredientsToggle(onToggle) {
-    ingredientsToggle.addEventListener("click", onToggle);
-  }
-
   // ---------- Общий рендер ----------
   function renderAll(state) {
     renderEffectsGrid(state);
@@ -216,7 +213,5 @@
     renderIngredients,
     renderCombinations,
     renderAll,
-    applyIngredientsVisibility,
-    bindIngredientsToggle,
   };
 })();

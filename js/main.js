@@ -9,8 +9,8 @@
 
   const state = {
     selectedEffects: new Set(),
-    ingredientsExpanded: false,
-    pureOnly: true, // "Чистые зелья" — включено по умолчанию
+    pureOnly: true,                 // "Чистые зелья" — включено по умолчанию
+    onlySelectedIngredients: false, // "Только с выбранными эффектами" — выключено
     addableByPair: new Set(),
     addableByTripleOnly: new Set(),
     incompatibleEffects: new Set(),
@@ -40,11 +40,6 @@
     ui.renderAll(state);
   }
 
-  function toggleIngredients() {
-    state.ingredientsExpanded = !state.ingredientsExpanded;
-    ui.applyIngredientsVisibility(state.ingredientsExpanded);
-  }
-
   function bindPureToggle() {
     const checkbox = document.getElementById("pure-toggle");
     if (!checkbox) return;
@@ -55,9 +50,18 @@
     });
   }
 
+  function bindOnlySelectedToggle() {
+    const checkbox = document.getElementById("only-selected-toggle");
+    if (!checkbox) return;
+    checkbox.checked = state.onlySelectedIngredients;
+    checkbox.addEventListener("change", () => {
+      state.onlySelectedIngredients = checkbox.checked;
+      renderAll();
+    });
+  }
+
   // Старт
   bindPureToggle();
-  ui.bindIngredientsToggle(toggleIngredients);
-  ui.applyIngredientsVisibility(state.ingredientsExpanded);
+  bindOnlySelectedToggle();
   renderAll();
 })();
