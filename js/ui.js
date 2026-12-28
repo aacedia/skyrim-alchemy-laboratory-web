@@ -9,9 +9,9 @@
     INGREDIENTS,
     effectToIngredients,
     isNegativeEffect,
-    getPriority,
     getResourceType,
     getIcon,
+    getSortGroup,
   } = window.Alchemy.config;
   const { findCombos } = window.Alchemy.combos;
 
@@ -26,20 +26,16 @@
     effectsGrid.innerHTML = "";
 
     const allEffects = Object.keys(EFFECTS).sort((a, b) => {
-      const prioA = getPriority(a);
-      const prioB = getPriority(b);
+      const groupA = getSortGroup(a);
+      const groupB = getSortGroup(b);
+      if (groupA !== groupB) return groupA - groupB;
 
-      // Приоритетные — раньше; сравниваем индексы напрямую.
-      if (prioA !== prioB) {
-        return prioA - prioB;
-      }
-
-      // Дальше — по знаку: положительные, потом отрицательные
+      // Внутри группы — положительные раньше отрицательных
       const negA = isNegativeEffect(a);
       const negB = isNegativeEffect(b);
       if (negA !== negB) return negA ? 1 : -1;
 
-      // Внутри группы — по алфавиту
+      // Внутри — по алфавиту
       return EFFECTS[a].localeCompare(EFFECTS[b]);
     });
 
@@ -59,7 +55,8 @@
       const isGreen = isAddablePair || (greenAllAddable && isTripleOnly);
       const isTripleOnlyStyled = isTripleOnly && !greenAllAddable;
 
-      // Иконка эффекта (septim / book / shield / sword) или кружок ресурса
+      // Иконка эффекта (septim / book / shield / sword / stealth / utility)
+      // или кружок ресурса (health / magicka / stamina) — справа, вместо счётчика
       const icon = getIcon(effId);
       let rightEl = "";
       if (icon) {
