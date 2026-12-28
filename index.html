@@ -5,7 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skyrim Alchemy Calculator</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/controls.css" />
+  <link rel="stylesheet" href="styles/effects.css" />
+  <link rel="stylesheet" href="styles/ingredients.css" />
+  <link rel="stylesheet" href="styles/combinations.css" />
+  <link rel="stylesheet" href="styles/favorites.css" />
 </head>
 
 <body>
@@ -44,7 +49,12 @@
 
     <section class="col-right">
       <div class="panel">
-        <h2>Мои зелья</h2>
+        <div class="panel-header">
+          <button id="favorites-toggle" class="toggle-btn" type="button" aria-expanded="true">
+            <span>Мои зелья</span>
+            <span class="chevron" id="favorites-chevron">▸</span>
+          </button>
+        </div>
         <div id="favorites-list" class="combinations-list">
           <em>Пока ничего не добавлено в избранное</em>
         </div>

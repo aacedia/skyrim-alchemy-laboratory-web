@@ -41,6 +41,7 @@
     ui.renderAll(state);
   }
 
+  // ---------- Чекбокс "Чистые зелья" ----------
   function bindPureToggle() {
     const checkbox = document.getElementById("pure-toggle");
     if (!checkbox) return;
@@ -51,6 +52,7 @@
     });
   }
 
+  // ---------- Чекбокс "Только с выбранными эффектами" ----------
   function bindOnlySelectedToggle() {
     const checkbox = document.getElementById("only-selected-toggle");
     if (!checkbox) return;
@@ -61,6 +63,7 @@
     });
   }
 
+  // ---------- Поиск по ингредиентам ----------
   function bindIngredientsSearch() {
     const input = document.getElementById("ingredients-search-input");
     if (!input) return;
@@ -72,6 +75,7 @@
     });
   }
 
+  // ---------- Кнопка "Сбросить" ----------
   function bindResetEffects() {
     const btn = document.getElementById("reset-effects-btn");
     if (!btn) return;
@@ -81,10 +85,28 @@
     });
   }
 
-  // Старт
+  // ---------- Сворачивание "Моих зелий" ----------
+  function bindFavoritesToggle() {
+    const btn = document.getElementById("favorites-toggle");
+    const list = document.getElementById("favorites-list");
+    if (!btn || !list) return;
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const next = !expanded;
+      btn.setAttribute("aria-expanded", next ? "true" : "false");
+      if (next) {
+        list.classList.remove("collapsed");
+      } else {
+        list.classList.add("collapsed");
+      }
+    });
+  }
+
+  // ---------- Старт ----------
   bindPureToggle();
   bindOnlySelectedToggle();
   bindIngredientsSearch();
   bindResetEffects();
+  bindFavoritesToggle();
   renderAll();
 })();

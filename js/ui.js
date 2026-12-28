@@ -219,7 +219,7 @@
   function renderFavorites(state) {
     favoritesListEl.innerHTML = "";
 
-    const favCombos = favorites.getFavoriteCombos();
+    const favCombos = favorites.getFavoriteCombosOrdered();
 
     if (favCombos.length === 0) {
       favoritesListEl.innerHTML =
@@ -227,17 +227,8 @@
       return;
     }
 
-    // Сортируем по цене (дешёвые сверху)
-    favCombos.sort((a, b) => {
-      const priceA = a.reduce((s, ing) => s + ing.value, 0);
-      const priceB = b.reduce((s, ing) => s + ing.value, 0);
-      return priceA - priceB;
-    });
-
-    for (const combo of favCombos) {
-      const card = document.createElement("div");
-      card.className = "combo-card";
-
+    for (let i = 0; i < favCombos.length; i++) {
+      const combo = favCombos[i];
       const comboEffects = getComboEffects(combo);
 
       const effectsChips = [...comboEffects]
@@ -251,19 +242,56 @@
 
       const price = combo.reduce((s, ing) => s + ing.value, 0);
       const icon = favorites.getPotionIcon(combo);
+      const potionName = favorites.getPotionName(combo, i);
 
+      const item = document.createElement("div");
+      item.className = "fav-item";
+
+      const card = document.createElement("div");
+      card.className = "combo-card";
       card.innerHTML = `
+        <input class="potion-name-input" type="text" value="${escapeHtml(potionName)}" placeholder="Название зелья" />
         <div class="combo-header">
           <img class="potion-icon" src="${icon}" alt="" />
-          <span class="ing-names">${combo.map((i) => i.name).join(" + ")}</span>
+          <span class="ing-names">${combo.map((ing) => ing.name).join(" + ")}</span>
           <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
         </div>
         <div class="combo-effects">${effectsChips}</div>
-        <button class="fav-btn active" type="button" title="Убрать из избранного">★</button>
       `;
 
-      const favBtn = card.querySelector(".fav-btn");
-      favBtn.addEventListener("click", (ev) => {
+      // Переименование
+      const nameInput = card.querySelector(".potion-name-input");
+      nameInput.addEventListener("change", () => {
+        favorites.setPotionName(combo, nameInput.value);
+      });
+      nameInput.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") nameInput.blur();
+      });
+      nameInput.addEventListener("click", (ev) => ev.stopPropagation());
+
+      // Кнопки ↑/↓ и звёздочка — в правой колонке:
+      // ▲/▼ — по центру, ★ — внизу
+      const orderBtns = document.createElement("div");
+      orderBtns.className = "fav-order-btns";
+      orderBtns.innerHTML = `
+        <div class="fav-order-nav">
+          <button type="button" class="fav-up" title="Вверх" ${i === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" class="fav-down" title="Вниз" ${i === favCombos.length - 1 ? "disabled" : ""}>▼</button>
+        </div>
+        <button type="button" class="fav-btn active" title="Убрать из избранного">★</button>
+      `;
+
+      orderBtns.querySelector(".fav-up").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        favorites.movePotion(combo, -1);
+        renderFavorites(state);
+      });
+      orderBtns.querySelector(".fav-down").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        favorites.movePotion(combo, +1);
+        renderFavorites(state);
+      });
+      orderBtns.querySelector(".fav-btn").addEventListener("click", (ev) => {
         ev.stopPropagation();
         favorites.toggleFavorite(combo);
         renderFavorites(state);
@@ -271,8 +299,19 @@
         renderIngredients(state);
       });
 
-      favoritesListEl.appendChild(card);
+      item.appendChild(card);
+      item.appendChild(orderBtns);
+      favoritesListEl.appendChild(item);
     }
+  }
+
+  // Экранирование HTML для значения инпута
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
   }
 
   // ---------- Общий рендер ----------

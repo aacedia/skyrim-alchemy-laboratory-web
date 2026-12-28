@@ -1,0 +1,151 @@
+/* Обёртка карточки зелья: фон и рамка охватывают и карточку, и кнопки */
+.fav-item {
+  display: flex;
+  align-items: stretch;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Внутри .fav-item карточка без собственных рамки и фона */
+.fav-item .combo-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px 12px;
+  position: relative;
+}
+
+.fav-order-btns {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+/* Группа ▲/▼ — по центру */
+.fav-order-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  margin: auto 0; /* центрирует по вертикали */
+}
+
+/* Кнопка ★ — внизу */
+.fav-order-btns .fav-btn {
+  margin-top: auto;
+}
+
+.fav-order-btns button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.fav-order-btns button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.fav-order-btns button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.fav-order-btns .fav-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.fav-order-btns .fav-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Поле названия зелья — первая строка карточки */
+.combo-card .potion-name-input {
+  width: 100%;
+  margin-top: 0;
+  margin-bottom: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.82rem;
+  padding: 5px 8px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.combo-card .potion-name-input::placeholder {
+  color: var(--muted);
+}
+
+.combo-card .potion-name-input:focus {
+  border-color: var(--accent);
+}
+
+/* Иконка зелья в карточке "Мои зелья" */
+.potion-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Заголовок "Мои зелья" — кнопка-аккордеон */
+#favorites-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+#favorites-toggle:hover {
+  color: var(--text);
+}
+
+#favorites-chevron {
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: transform 0.15s ease;
+  user-select: none;
+}
+
+#favorites-toggle[aria-expanded="true"] #favorites-chevron {
+  transform: rotate(90deg);
+}
+
+/* Свёрнутый список "Мои зелья" */
+#favorites-list.collapsed {
+  display: none;
+}

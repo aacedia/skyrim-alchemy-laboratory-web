@@ -1,0 +1,94 @@
+/* Ингредиенты */
+.ingredients-list {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.ingredient-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  position: relative;
+}
+
+.ingredient-card .name {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.ingredient-card .meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ingredient-card .effects {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.effect-chip {
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #2f3545;
+  color: #cfd3df;
+}
+
+.effect-chip.match {
+  background: var(--green);
+  color: #0a1a0a;
+  font-weight: 600;
+}
+
+/* Звёздочка в карточке ингредиента (некликабельная) */
+.ingredient-card .fav-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--accent);
+  pointer-events: none;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(212, 175, 55, 0.5);
+}
+
+/* Избранный ингредиент — слабая золотистая рамка */
+.ingredient-card.favorite {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.18);
+}
+
+.ingredient-card.favorite:hover {
+  border-color: rgba(212, 175, 55, 0.8);
+}
+
+/* Строка поиска ингредиентов */
+.ingredients-search {
+  margin-bottom: 10px;
+}
+
+.ingredients-search input {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ingredients-search input::placeholder {
+  color: var(--muted);
+}
+
+.ingredients-search input:focus {
+  border-color: var(--accent);
+}
