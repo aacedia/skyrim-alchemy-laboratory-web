@@ -21,6 +21,15 @@
   const combinationsListEl = document.getElementById("combinations-list");
   const favoritesListEl = document.getElementById("favorites-list");
 
+  // ---------- Вспомогательное ----------
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   // ---------- Сетка эффектов ----------
   function renderEffectsGrid(state) {
     effectsGrid.innerHTML = "";
@@ -205,10 +214,15 @@
       const favBtn = card.querySelector(".fav-btn");
       favBtn.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        favorites.toggleFavorite(combo);
-        renderFavorites(state);
-        renderCombinations(state);
-        renderIngredients(state);
+        if (favorites.isFavorite(combo)) {
+          // Уже в избранном — спрашиваем подтверждение
+          showRemoveConfirmInCard(card, favBtn, combo, state);
+        } else {
+          favorites.toggleFavorite(combo);
+          renderFavorites(state);
+          renderCombinations(state);
+          renderIngredients(state);
+        }
       });
 
       combinationsListEl.appendChild(card);
@@ -300,10 +314,7 @@
       });
       orderBtns.querySelector(".fav-btn").addEventListener("click", (ev) => {
         ev.stopPropagation();
-        favorites.toggleFavorite(combo);
-        renderFavorites(state);
-        renderCombinations(state);
-        renderIngredients(state);
+        showRemoveConfirm(orderBtns, combo, state);
       });
 
       item.appendChild(card);
@@ -312,13 +323,67 @@
     }
   }
 
-  // Экранирование HTML для значения инпута
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+  // ---------- Подтверждение удаления из избранного (в "Моих зельях") ----------
+  function showRemoveConfirm(container, combo, state) {
+    const originalBtn = container.querySelector(".fav-btn");
+    if (!originalBtn) return;
+
+    const confirm = document.createElement("div");
+    confirm.className = "fav-confirm";
+    confirm.innerHTML = `
+      <button type="button" class="fav-confirm-yes" title="Удалить">✓</button>
+      <button type="button" class="fav-confirm-no" title="Отмена">✕</button>
+    `;
+
+    originalBtn.style.display = "none";
+    container.appendChild(confirm);
+
+    const yesBtn = confirm.querySelector(".fav-confirm-yes");
+    const noBtn = confirm.querySelector(".fav-confirm-no");
+
+    yesBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      favorites.toggleFavorite(combo);
+      renderFavorites(state);
+      renderCombinations(state);
+      renderIngredients(state);
+    });
+
+    noBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      confirm.remove();
+      originalBtn.style.display = "";
+    });
+  }
+
+  // ---------- Подтверждение удаления (для карточки комбинации) ----------
+  function showRemoveConfirmInCard(card, originalBtn, combo, state) {
+    const confirm = document.createElement("div");
+    confirm.className = "fav-confirm fav-confirm-card";
+    confirm.innerHTML = `
+      <button type="button" class="fav-confirm-yes" title="Удалить">✓</button>
+      <button type="button" class="fav-confirm-no" title="Отмена">✕</button>
+    `;
+
+    originalBtn.style.display = "none";
+    card.appendChild(confirm);
+
+    const yesBtn = confirm.querySelector(".fav-confirm-yes");
+    const noBtn = confirm.querySelector(".fav-confirm-no");
+
+    yesBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      favorites.toggleFavorite(combo);
+      renderFavorites(state);
+      renderCombinations(state);
+      renderIngredients(state);
+    });
+
+    noBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      confirm.remove();
+      originalBtn.style.display = "";
+    });
   }
 
   // ---------- Общий рендер ----------

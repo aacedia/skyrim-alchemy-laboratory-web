@@ -187,3 +187,51 @@
   font-size: 0.88rem;
   margin-bottom: 4px;
 }
+
+/* Подтверждение удаления из избранного (в "Моих зельях") */
+.fav-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.fav-confirm button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.fav-confirm-yes:hover {
+  color: var(--red);
+  border-color: var(--red);
+  background: rgba(224, 82, 82, 0.12);
+}
+
+.fav-confirm-no:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+/* Подтверждение в карточке комбинации — позиционируем поверх ★ */
+.fav-confirm-card {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  flex-direction: row;
+  gap: 4px;
+  background: var(--panel);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
