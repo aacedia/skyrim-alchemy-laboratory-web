@@ -7,9 +7,10 @@
     const STORAGE_KEY = "alchemy_favorites";
     const NAMES_KEY = "alchemy_potion_names";
     const ORDER_KEY = "alchemy_potion_order";
+    const ICONS_KEY = "alchemy_potion_icons";
 
-    // Количество доступных иконок: img/potion1.jpg ... img/potion9.jpg
-    const POTION_ICON_COUNT = 9;
+    // Количество «обычных» иконок: img/potion1.jpg ... img/potion10.jpg
+    const POTION_ICON_COUNT = 10;
 
     // favorites: Set<string> — ключи связок
     // Ключ связки: отсортированные FormID через "|"
@@ -20,6 +21,9 @@
 
     // order: string[] — массив ключей в нужном порядке
     let order = [];
+
+    // icons: { [comboKey]: number } — пользовательский индекс обычной иконки (0..POTION_ICON_COUNT-1)
+    let customIcons = {};
 
     // ---------- localStorage ----------
     function load() {
@@ -65,6 +69,16 @@
             console.warn("Не удалось загрузить порядок зелий:", e);
             order = [];
         }
+        try {
+            const rawIcons = localStorage.getItem(ICONS_KEY);
+            if (rawIcons) {
+                const obj = JSON.parse(rawIcons);
+                if (obj && typeof obj === "object") customIcons = obj;
+            }
+        } catch (e) {
+            console.warn("Не удалось загрузить иконки зелий:", e);
+            customIcons = {};
+        }
     }
 
     function saveNames() {
@@ -80,6 +94,14 @@
             localStorage.setItem(ORDER_KEY, JSON.stringify(order));
         } catch (e) {
             console.warn("Не удалось сохранить порядок зелий:", e);
+        }
+    }
+
+    function saveIcons() {
+        try {
+            localStorage.setItem(ICONS_KEY, JSON.stringify(customIcons));
+        } catch (e) {
+            console.warn("Не удалось сохранить иконки зелий:", e);
         }
     }
 
@@ -244,7 +266,51 @@
         saveOrder();
     }
 
-    // ---------- Иконка зелья (по хешу комбинации) ----------
+    // ---------- Иконка зелья ----------
+    // Приоритет (сверху вниз):
+    //   1. Restore Health                        -> potionH.jpg
+    //   2. Restore Magicka                       -> potionM.jpg
+    //   3. Restore Stamina                       -> potionS.jpg
+    //   4. Fortify Health / Health Regeneration  -> potionHF.jpg
+    //   5. Fortify Stamina / Stamina Regeneration-> potionSF.jpg
+    //   6. Fortify Magicka / Magicka Regeneration-> potionMF.jpg
+    //   7. иначе — potion1..potion10 по хешу (или по пользовательскому выбору)
+    const RESTORE_HEALTH = new Set(["MAG_AlchRestoreHealth"]);
+    const RESTORE_MAGICKA = new Set(["MAG_AlchRestoreMagicka"]);
+    const RESTORE_STAMINA = new Set(["MAG_AlchRestoreStamina"]);
+
+    const FORTIFY_HEALTH = new Set([
+        "MAG_AlchFortifyHealth",
+        "MAG_AlchFortifyHealRate",
+    ]);
+    const FORTIFY_STAMINA = new Set([
+        "MAG_AlchFortifyStamina",
+        "MAG_AlchFortifyStaminaRate",
+    ]);
+    const FORTIFY_MAGICKA = new Set([
+        "MAG_AlchFortifyMagicka",
+        "MAG_AlchFortifyMagickaRate",
+    ]);
+
+    /**
+     * Эффекты связки (у >=2 ингредиентов).
+     * @param {Array} combo
+     * @returns {Set<string>}
+     */
+    function comboEffects(combo) {
+        const counter = {};
+        for (const ing of combo) {
+            for (const eff of ing.effects) {
+                counter[eff] = (counter[eff] || 0) + 1;
+            }
+        }
+        const result = new Set();
+        for (const [eff, cnt] of Object.entries(counter)) {
+            if (cnt >= 2) result.add(eff);
+        }
+        return result;
+    }
+
     /**
      * Простой детерминированный хеш строки (djb2).
      * @param {string} str
@@ -260,13 +326,32 @@
     }
 
     /**
-     * Индекс иконки для комбинации (0..POTION_ICON_COUNT-1).
-     * Одинаковый набор ингредиентов → одинаковый индекс.
+     * Привязана ли иконка к эффекту (нельзя менять вручную).
+     * @param {Array} combo
+     * @returns {boolean}
+     */
+    function isIconEffectBound(combo) {
+        const effs = comboEffects(combo);
+        for (const e of RESTORE_HEALTH) if (effs.has(e)) return true;
+        for (const e of RESTORE_MAGICKA) if (effs.has(e)) return true;
+        for (const e of RESTORE_STAMINA) if (effs.has(e)) return true;
+        for (const e of FORTIFY_HEALTH) if (effs.has(e)) return true;
+        for (const e of FORTIFY_STAMINA) if (effs.has(e)) return true;
+        for (const e of FORTIFY_MAGICKA) if (effs.has(e)) return true;
+        return false;
+    }
+
+    /**
+     * Индекс «обычной» иконки (0..POTION_ICON_COUNT-1).
+     * Если пользователь выбрал вручную — берём его, иначе — хеш.
      * @param {Array} combo
      * @returns {number}
      */
     function getPotionIconIndex(combo) {
         const key = comboKey(combo);
+        if (customIcons[key] !== undefined) {
+            return customIcons[key] % POTION_ICON_COUNT;
+        }
         return hashString(key) % POTION_ICON_COUNT;
     }
 
@@ -276,7 +361,59 @@
      * @returns {string}
      */
     function getPotionIcon(combo) {
+        const effs = comboEffects(combo);
+
+        // 1. Restore Health
+        for (const e of RESTORE_HEALTH) {
+            if (effs.has(e)) return "img/potionH.jpg";
+        }
+        // 2. Restore Magicka
+        for (const e of RESTORE_MAGICKA) {
+            if (effs.has(e)) return "img/potionM.jpg";
+        }
+        // 3. Restore Stamina
+        for (const e of RESTORE_STAMINA) {
+            if (effs.has(e)) return "img/potionS.jpg";
+        }
+        // 4. Fortify Health / Health Regeneration
+        for (const e of FORTIFY_HEALTH) {
+            if (effs.has(e)) return "img/potionHF.jpg";
+        }
+        // 5. Fortify Stamina / Stamina Regeneration
+        for (const e of FORTIFY_STAMINA) {
+            if (effs.has(e)) return "img/potionSF.jpg";
+        }
+        // 6. Fortify Magicka / Magicka Regeneration
+        for (const e of FORTIFY_MAGICKA) {
+            if (effs.has(e)) return "img/potionMF.jpg";
+        }
+        // 7. Обычная иконка по хешу (или пользовательскому выбору)
         return `img/potion${getPotionIconIndex(combo) + 1}.jpg`;
+    }
+
+    /**
+     * Меняет обычную иконку на другую случайную (не текущую).
+     * Если иконка привязана к эффекту — ничего не делает, возвращает null.
+     * @param {Array} combo
+     * @returns {number|null}
+     */
+    function cyclePotionIcon(combo) {
+        if (isIconEffectBound(combo)) return null;
+
+        const key = comboKey(combo);
+        const current = getPotionIconIndex(combo);
+
+        // Случайный индекс, отличный от текущего
+        let next = current;
+        for (let tries = 0; tries < 20 && next === current; tries++) {
+            next = Math.floor(Math.random() * POTION_ICON_COUNT);
+        }
+        // На случай, если POTION_ICON_COUNT === 1
+        if (next === current) return current;
+
+        customIcons[key] = next;
+        saveIcons();
+        return next;
     }
 
     // ---------- Инициализация ----------
@@ -296,6 +433,8 @@
         getPotionName,
         setPotionName,
         movePotion,
+        cyclePotionIcon,
+        isIconEffectBound,
         POTION_ICON_COUNT,
     };
 })();

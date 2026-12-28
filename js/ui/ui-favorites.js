@@ -42,6 +42,11 @@
             const icon = favorites.getPotionIcon(combo);
             const potionName = favorites.getPotionName(combo, i);
 
+            const iconBound = favorites.isIconEffectBound(combo);
+            const iconTitle = iconBound
+                ? "Иконка определяется эффектом"
+                : "Нажмите, чтобы сменить иконку";
+
             const item = document.createElement("div");
             item.className = "fav-item";
 
@@ -49,13 +54,23 @@
             card.className = "combo-card";
             card.innerHTML = `
         <div class="potion-title-row">
-          <img class="potion-icon" src="${icon}" alt="" />
+          <img class="potion-icon${iconBound ? " bound" : " clickable"}" src="${icon}" alt="" title="${iconTitle}" />
           <input class="potion-name-input" type="text" value="${escapeHtml(potionName)}" placeholder="Название зелья" />
           <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
         </div>
         <div class="ing-names">${combo.map((ing) => ing.name).join(" + ")}</div>
         <div class="combo-effects">${effectsChips}</div>
       `;
+
+            // Клик по иконке — сменить на случайную (если не привязана к эффекту)
+            const iconEl = card.querySelector(".potion-icon");
+            iconEl.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                const next = favorites.cyclePotionIcon(combo);
+                if (next !== null) {
+                    renderFavorites(state);
+                }
+            });
 
             // Переименование
             const nameInput = card.querySelector(".potion-name-input");
