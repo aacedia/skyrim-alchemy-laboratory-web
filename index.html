@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyrim Alchemy Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="col-left">
+		<div class="panel">
+			<div class="panel-header">
+			  <h2>Эффекты зелий</h2>
+			  <label class="pure-toggle" title="Не смешивать положительные и отрицательные эффекты">
+				<input type="checkbox" id="pure-toggle" checked />
+				<span>Чистые зелья</span>
+			  </label>
+			</div>
+        <div id="effects-grid" class="effects-grid"></div>
+      </div>
+
+      <div class="panel">
+        <button id="ingredients-toggle" class="toggle-btn" type="button" aria-expanded="false">
+          <span>Ингредиенты с выбранными эффектами</span>
+          <span class="chevron">▸</span>
+        </button>
+        <div id="ingredients-list" class="ingredients-list collapsed">
+          <em>Выберите хотя бы один эффект</em>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-right">
+      <div class="panel">
+        <h2>Комбинации (3 ингредиента)</h2>
+        <div id="combinations-list" class="combinations-list">
+          <em>Выберите хотя бы один эффект</em>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/ingredients.js"></script>
+  <script src="data/cache.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/cache.js"></script>
+  <script src="js/combos.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

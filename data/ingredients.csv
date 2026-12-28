@@ -1,0 +1,461 @@
+FormID;Name;Value;Weight;Ingredient Value;BaseEffect;Magnitude;Duration
+[0403CD8E];Felsaad Tern Feathers;15;0.100000;23;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0403CD8E];Felsaad Tern Feathers;15;0.100000;23;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[0403CD8E];Felsaad Tern Feathers;15;0.100000;23;MAG_AlchCureDisease "Cure Disease" [MGEF:000AE722];1.000000;0
+[0403CD8E];Felsaad Tern Feathers;15;0.100000;23;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0401FF75];Emperor Parasol Moss;1;0.250000;17;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[0401FF75];Emperor Parasol Moss;1;0.250000;17;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0401FF75];Emperor Parasol Moss;1;0.250000;17;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0401FF75];Emperor Parasol Moss;1;0.250000;17;MAG_AlchFortifyTwoHanded "Fortify Two-handed" [MGEF:0003EB1A];3.330000;60
+[0401CD74];Ash Creep Cluster;20;0.250000;17;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[0401CD74];Ash Creep Cluster;20;0.250000;17;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[0401CD74];Ash Creep Cluster;20;0.250000;17;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0401CD74];Ash Creep Cluster;20;0.250000;17;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0401CD72];Netch Jelly;20;0.500000;20;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[0401CD72];Netch Jelly;20;0.500000;20;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[0401CD72];Netch Jelly;20;0.500000;20;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0401CD72];Netch Jelly;20;0.500000;20;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0401CD71];Ash Hopper Jelly;20;0.250000;23;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0401CD71];Ash Hopper Jelly;20;0.250000;23;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[0401CD71];Ash Hopper Jelly;20;0.250000;23;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[0401CD71];Ash Hopper Jelly;20;0.250000;23;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[0401CD6F];Boar Tusk;20;0.500000;67;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0401CD6F];Boar Tusk;20;0.500000;67;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[0401CD6F];Boar Tusk;20;0.500000;67;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[0401CD6F];Boar Tusk;20;0.500000;67;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[0401CD6E];Burnt Spriggan Wood;20;0.500000;19;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0401CD6E];Burnt Spriggan Wood;20;0.500000;19;MAG_AlchFortifyAlteration "Fortify Alteration Power" [MGEF:0003EB24];6.670000;60
+[0401CD6E];Burnt Spriggan Wood;20;0.500000;19;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[0401CD6E];Burnt Spriggan Wood;20;0.500000;19;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[0401CD6D];Spawn Ash;20;0.100000;31;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[0401CD6D];Spawn Ash;20;0.100000;31;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0401CD6D];Spawn Ash;20;0.100000;31;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[0401CD6D];Spawn Ash;20;0.100000;31;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[04017E97];Scathecraw;1;0.100000;30;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[04017E97];Scathecraw;1;0.100000;30;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[04017E97];Scathecraw;1;0.100000;30;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[04017E97];Scathecraw;1;0.100000;30;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[04017008];Trama Root;1;0.200000;17;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[04017008];Trama Root;1;0.200000;17;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[04017008];Trama Root;1;0.200000;17;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[04017008];Trama Root;1;0.200000;17;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[04016E26];Ashen Grass Pod;1;0.100000;17;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[04016E26];Ashen Grass Pod;1;0.100000;17;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[04016E26];Ashen Grass Pod;1;0.100000;17;MAG_AlchFortifyLockpicking "Fortify Lockpicking" [MGEF:0003EB21];3.330000;60
+[04016E26];Ashen Grass Pod;1;0.100000;17;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[0300F1CC];Hawk's Egg;5;0.500000;35;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0300F1CC];Hawk's Egg;5;0.500000;35;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[0300F1CC];Hawk's Egg;5;0.500000;35;MAG_AlchWaterbreathing "Waterbreathing" [MGEF:0003AC2D];0.000000;4
+[0300F1CC];Hawk's Egg;5;0.500000;35;MAG_AlchDamageStaminaDuration "Lingering Damage Stamina" [MGEF:0010DE5E];0.520000;30
+[03003545];Salmon Roe;5;0.200000;16;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[03003545];Salmon Roe;5;0.200000;16;MAG_AlchWaterbreathing "Waterbreathing" [MGEF:0003AC2D];0.000000;4
+[03003545];Salmon Roe;5;0.200000;16;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[03003545];Salmon Roe;5;0.200000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[020185FB];Poison Bloom;5;0.250000;17;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[020185FB];Poison Bloom;5;0.250000;17;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[020185FB];Poison Bloom;5;0.250000;17;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[020185FB];Poison Bloom;5;0.250000;17;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[020183B7];Chaurus Hunter Antennae;2;0.100000;18;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[020183B7];Chaurus Hunter Antennae;2;0.100000;18;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[020183B7];Chaurus Hunter Antennae;2;0.100000;18;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[020183B7];Chaurus Hunter Antennae;2;0.100000;18;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[0200B097];Gleamblossom;5;0.100000;21;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0200B097];Gleamblossom;5;0.100000;21;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0200B097];Gleamblossom;5;0.100000;21;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0200B097];Gleamblossom;5;0.100000;21;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[020059BA];Ancestor Moth Wing;2;0.100000;18;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[020059BA];Ancestor Moth Wing;2;0.100000;18;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[020059BA];Ancestor Moth Wing;2;0.100000;18;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[020059BA];Ancestor Moth Wing;2;0.100000;18;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[02002A78];Yellow Mountain Flower;2;0.100000;19;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[02002A78];Yellow Mountain Flower;2;0.100000;19;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[02002A78];Yellow Mountain Flower;2;0.100000;19;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[02002A78];Yellow Mountain Flower;2;0.100000;19;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[0100306F];Thorn Hook;20;0.100000;18;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[0100306F];Thorn Hook;20;0.100000;18;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[0100306F];Thorn Hook;20;0.100000;18;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0100306F];Thorn Hook;20;0.100000;18;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0100306E];Screaming Maw;20;0.100000;70;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0100306E];Screaming Maw;20;0.100000;70;MAG_AlchFortifyAlteration "Fortify Alteration Power" [MGEF:0003EB24];6.670000;60
+[0100306E];Screaming Maw;20;0.100000;70;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[0100306E];Screaming Maw;20;0.100000;70;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0100306D];Rot Scale;20;0.100000;19;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[0100306D];Rot Scale;20;0.100000;19;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[0100306D];Rot Scale;20;0.100000;19;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0100306D];Rot Scale;20;0.100000;19;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[00106E1C];Silverside Perch;15;0.250000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00106E1C];Silverside Perch;15;0.250000;18;MAG_AlchFortifyShouts "Fortify Shouts" [MGEF:0003EB1E];3.330000;60
+[00106E1C];Silverside Perch;15;0.250000;18;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[00106E1C];Silverside Perch;15;0.250000;18;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[00106E1B];Abecean Longfin;15;0.500000;19;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[00106E1B];Abecean Longfin;15;0.500000;19;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[00106E1B];Abecean Longfin;15;0.500000;19;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[00106E1B];Abecean Longfin;15;0.500000;19;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[00106E1A];River Betty;15;0.250000;16;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[00106E1A];River Betty;15;0.250000;16;MAG_AlchFortifyAlteration "Fortify Alteration Power" [MGEF:0003EB24];6.670000;60
+[00106E1A];River Betty;15;0.250000;16;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[00106E1A];River Betty;15;0.250000;16;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[00106E19];Cyrodilic Spadetail;15;0.250000;17;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[00106E19];Cyrodilic Spadetail;15;0.250000;17;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[00106E19];Cyrodilic Spadetail;15;0.250000;17;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[00106E19];Cyrodilic Spadetail;15;0.250000;17;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[00106E18];Histcarp;6;0.250000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00106E18];Histcarp;6;0.250000;18;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[00106E18];Histcarp;6;0.250000;18;MAG_AlchFortifyShouts "Fortify Shouts" [MGEF:0003EB1E];3.330000;60
+[00106E18];Histcarp;6;0.250000;18;MAG_AlchWaterbreathing "Waterbreathing" [MGEF:0003AC2D];0.000000;4
+[001016B3];Human Flesh;1;0.250000;17;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[001016B3];Human Flesh;1;0.250000;17;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[001016B3];Human Flesh;1;0.250000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[001016B3];Human Flesh;1;0.250000;17;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[000F11C0];Dwarven Oil;15;0.250000;16;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[000F11C0];Dwarven Oil;15;0.250000;16;MAG_AlchFortifyIllusion "Fortify Illusion Power" [MGEF:0003EB27];3.330000;60
+[000F11C0];Dwarven Oil;15;0.250000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[000F11C0];Dwarven Oil;15;0.250000;16;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[000EC870];Mora Tapinella;4;0.250000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[000EC870];Mora Tapinella;4;0.250000;17;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[000EC870];Mora Tapinella;4;0.250000;17;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[000EC870];Mora Tapinella;4;0.250000;17;MAG_AlchFortifyIllusion "Fortify Illusion Power" [MGEF:0003EB27];3.330000;60
+[000E7ED0];Hawk Feathers;15;0.100000;18;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[000E7ED0];Hawk Feathers;15;0.100000;18;MAG_AlchCureDisease "Cure Disease" [MGEF:000AE722];1.000000;0
+[000E7ED0];Hawk Feathers;15;0.100000;18;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[000E7ED0];Hawk Feathers;15;0.100000;18;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[000E7EBC];Hawk Beak;15;0.250000;17;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[000E7EBC];Hawk Beak;15;0.250000;17;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[000E7EBC];Hawk Beak;15;0.250000;17;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[000E7EBC];Hawk Beak;15;0.250000;17;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[000E4F0C];Blue Dartwing;1;0.100000;21;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[000E4F0C];Blue Dartwing;1;0.100000;21;MAG_AlchFortifyPickpocket "Fortify Pickpocket" [MGEF:0003EB20];3.330000;60
+[000E4F0C];Blue Dartwing;1;0.100000;21;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[000E4F0C];Blue Dartwing;1;0.100000;21;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[000D8E3F];Moon Sugar;50;0.250000;17;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[000D8E3F];Moon Sugar;50;0.250000;17;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[000D8E3F];Moon Sugar;50;0.250000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[000D8E3F];Moon Sugar;50;0.250000;17;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[000BB956];Orange Dartwing;1;0.100000;17;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[000BB956];Orange Dartwing;1;0.100000;17;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[000BB956];Orange Dartwing;1;0.100000;17;MAG_AlchFortifyPickpocket "Fortify Pickpocket" [MGEF:0003EB20];3.330000;60
+[000BB956];Orange Dartwing;1;0.100000;17;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[000B701A];Crimson Nirnroot;10;0.200000;17;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[000B701A];Crimson Nirnroot;10;0.200000;17;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[000B701A];Crimson Nirnroot;10;0.200000;17;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[000B701A];Crimson Nirnroot;10;0.200000;17;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[000B2183];Creep Cluster;1;0.200000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[000B2183];Creep Cluster;1;0.200000;17;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[000B2183];Creep Cluster;1;0.200000;17;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[000B2183];Creep Cluster;1;0.200000;17;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[000B18CD];Human Heart;0;1.000000;16;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[000B18CD];Human Heart;0;1.000000;16;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[000B18CD];Human Heart;0;1.000000;16;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[000B18CD];Human Heart;0;1.000000;16;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[000B08C5];Honeycomb;5;1.000000;20;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[000B08C5];Honeycomb;5;1.000000;20;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[000B08C5];Honeycomb;5;1.000000;20;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[000B08C5];Honeycomb;5;1.000000;20;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[000A9195];Bee;3;0.100000;30;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[000A9195];Bee;3;0.100000;30;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[000A9195];Bee;3;0.100000;30;MAG_AlchFortifyStaminaRate "Fortify Stamina Regeneration" [MGEF:0003EB08];2.670000;300
+[000A9195];Bee;3;0.100000;30;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[000A9191];Beehive Husk;5;1.000000;19;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[000A9191];Beehive Husk;5;1.000000;19;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[000A9191];Beehive Husk;5;1.000000;19;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[000A9191];Beehive Husk;5;1.000000;19;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0009151B];Spider Egg;5;0.200000;18;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[0009151B];Spider Egg;5;0.200000;18;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[0009151B];Spider Egg;5;0.200000;18;MAG_AlchFortifyLockpicking "Fortify Lockpicking" [MGEF:0003EB21];3.330000;60
+[0009151B];Spider Egg;5;0.200000;18;MAG_AlchFortifyMarksman "Fortify Marksman" [MGEF:0003EB1B];3.330000;60
+[000889A2];Dragon's Tongue;5;0.100000;19;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[000889A2];Dragon's Tongue;5;0.100000;19;MAG_AlchFortifyBarter "Fortify Barter" [MGEF:0003EB23];1.330000;300
+[000889A2];Dragon's Tongue;5;0.100000;19;MAG_AlchFortifyIllusion "Fortify Illusion Power" [MGEF:0003EB27];3.330000;60
+[000889A2];Dragon's Tongue;5;0.100000;19;MAG_AlchFortifyTwoHanded "Fortify Two-handed" [MGEF:0003EB1A];3.330000;60
+[00085500];Small Pearl;2;0.100000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00085500];Small Pearl;2;0.100000;18;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[00085500];Small Pearl;2;0.100000;18;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[00085500];Small Pearl;2;0.100000;18;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[000854FE];Pearl;2;0.100000;17;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[000854FE];Pearl;2;0.100000;17;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[000854FE];Pearl;2;0.100000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[000854FE];Pearl;2;0.100000;17;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[00083E64];Grass Pod;1;0.100000;17;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[00083E64];Grass Pod;1;0.100000;17;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[00083E64];Grass Pod;1;0.100000;17;MAG_AlchFortifyAlteration "Fortify Alteration Power" [MGEF:0003EB24];6.670000;60
+[00083E64];Grass Pod;1;0.100000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0007EE01];Glowing Mushroom;5;0.200000;63;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[0007EE01];Glowing Mushroom;5;0.200000;63;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0007EE01];Glowing Mushroom;5;0.200000;63;MAG_AlchFortifyArmorRating "Fortify Armor Rating" [MGEF:0003EB1F];6.670000;300
+[0007EE01];Glowing Mushroom;5;0.200000;63;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[0007EDF5];Nordic Barnacle;5;0.200000;14;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0007EDF5];Nordic Barnacle;5;0.200000;14;MAG_AlchWaterbreathing "Waterbreathing" [MGEF:0003AC2D];0.000000;4
+[0007EDF5];Nordic Barnacle;5;0.200000;14;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0007EDF5];Nordic Barnacle;5;0.200000;14;MAG_AlchFortifyPickpocket "Fortify Pickpocket" [MGEF:0003EB20];3.330000;60
+[0007E8C8];Rock Warbler Egg;2;0.500000;18;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0007E8C8];Rock Warbler Egg;2;0.500000;18;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[0007E8C8];Rock Warbler Egg;2;0.500000;18;MAG_AlchBecomeEthereal "Become Ethereal" [MGEF:100F3879];0.000000;4
+[0007E8C8];Rock Warbler Egg;2;0.500000;18;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[0007E8C5];Slaughterfish Egg;3;0.200000;83;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[0007E8C5];Slaughterfish Egg;3;0.200000;83;MAG_AlchFortifyPickpocket "Fortify Pickpocket" [MGEF:0003EB20];3.330000;60
+[0007E8C5];Slaughterfish Egg;3;0.200000;83;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[0007E8C5];Slaughterfish Egg;3;0.200000;83;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0007E8C1];Giant Lichen;5;0.250000;19;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[0007E8C1];Giant Lichen;5;0.250000;19;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[0007E8C1];Giant Lichen;5;0.250000;19;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[0007E8C1];Giant Lichen;5;0.250000;19;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[0007E8B7];Swamp Fungal Pod;5;0.250000;34;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[0007E8B7];Swamp Fungal Pod;5;0.250000;34;MAG_AlchDamageMagickaDuration "Lingering Damage Magicka" [MGEF:0010DE5F];0.520000;30
+[0007E8B7];Swamp Fungal Pod;5;0.250000;34;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[0007E8B7];Swamp Fungal Pod;5;0.250000;34;MAG_AlchWaterWalking "Waterwalking" [MGEF:040390E1];0.000000;4
+[00077E1E];Purple Mountain Flower;2;0.100000;32;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00077E1E];Purple Mountain Flower;2;0.100000;32;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[00077E1E];Purple Mountain Flower;2;0.100000;32;MAG_AlchDamageMagickaDuration "Lingering Damage Magicka" [MGEF:0010DE5F];0.520000;30
+[00077E1E];Purple Mountain Flower;2;0.100000;32;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[00077E1D];Red Mountain Flower;2;0.100000;16;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[00077E1D];Red Mountain Flower;2;0.100000;16;MAG_AlchFortifyBarter "Fortify Barter" [MGEF:0003EB23];1.330000;300
+[00077E1D];Red Mountain Flower;2;0.100000;16;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[00077E1D];Red Mountain Flower;2;0.100000;16;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[00077E1C];Blue Mountain Flower;2;0.100000;23;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[00077E1C];Blue Mountain Flower;2;0.100000;23;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[00077E1C];Blue Mountain Flower;2;0.100000;23;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[00077E1C];Blue Mountain Flower;2;0.100000;23;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[00074A19];Salt Pile;1;0.200000;16;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[00074A19];Salt Pile;1;0.200000;16;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[00074A19];Salt Pile;1;0.200000;16;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[00074A19];Salt Pile;1;0.200000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[000727E0];Butterfly Wing;3;0.100000;16;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[000727E0];Butterfly Wing;3;0.100000;16;MAG_AlchFortifyBarter "Fortify Barter" [MGEF:0003EB23];1.330000;300
+[000727E0];Butterfly Wing;3;0.100000;16;MAG_AlchDamageStaminaDuration "Lingering Damage Stamina" [MGEF:0010DE5E];0.520000;30
+[000727E0];Butterfly Wing;3;0.100000;16;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[000727DF];Luna Moth Wing;5;0.100000;18;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[000727DF];Luna Moth Wing;5;0.100000;18;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[000727DF];Luna Moth Wing;5;0.100000;18;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[000727DF];Luna Moth Wing;5;0.100000;18;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[000727DE];Blue Butterfly Wing;2;0.100000;18;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[000727DE];Blue Butterfly Wing;2;0.100000;18;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[000727DE];Blue Butterfly Wing;2;0.100000;18;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[000727DE];Blue Butterfly Wing;2;0.100000;18;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[000705B7];Berit's Ashes;5;0.200000;28;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[000705B7];Berit's Ashes;5;0.200000;28;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[000705B7];Berit's Ashes;5;0.200000;28;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[000705B7];Berit's Ashes;5;0.200000;28;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[0006F950];Scaly Pholiota;4;0.250000;17;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[0006F950];Scaly Pholiota;4;0.250000;17;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0006F950];Scaly Pholiota;4;0.250000;17;MAG_AlchFortifyStaminaRate "Fortify Stamina Regeneration" [MGEF:0003EB08];2.670000;300
+[0006F950];Scaly Pholiota;4;0.250000;17;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[0006BC10];Powdered Mammoth Tusk;2;0.100000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC10];Powdered Mammoth Tusk;2;0.100000;18;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[0006BC10];Powdered Mammoth Tusk;2;0.100000;18;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0006BC10];Powdered Mammoth Tusk;2;0.100000;18;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0006BC0E];Wisp Wrappings;2;0.100000;69;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC0E];Wisp Wrappings;2;0.100000;69;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0006BC0E];Wisp Wrappings;2;0.100000;69;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[0006BC0E];Wisp Wrappings;2;0.100000;69;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0006BC0B];Small Antlers;2;0.100000;20;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[0006BC0B];Small Antlers;2;0.100000;20;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[0006BC0B];Small Antlers;2;0.100000;20;MAG_AlchDamageStaminaDuration "Lingering Damage Stamina" [MGEF:0010DE5E];0.520000;30
+[0006BC0B];Small Antlers;2;0.100000;20;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[0006BC0A];Large Antlers;2;0.100000;19;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC0A];Large Antlers;2;0.100000;19;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0006BC0A];Large Antlers;2;0.100000;19;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[0006BC0A];Large Antlers;2;0.100000;19;MAG_AlchFortifyShouts "Fortify Shouts" [MGEF:0003EB1E];3.330000;60
+[0006BC07];Eye of Sabre Cat;2;0.100000;15;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC07];Eye of Sabre Cat;2;0.100000;15;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[0006BC07];Eye of Sabre Cat;2;0.100000;15;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0006BC07];Eye of Sabre Cat;2;0.100000;15;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0006BC04];Sabre Cat Tooth;2;0.100000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC04];Sabre Cat Tooth;2;0.100000;18;MAG_AlchMuffle "Muffle" [MGEF:101FFE18];1.000000;4
+[0006BC04];Sabre Cat Tooth;2;0.100000;18;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[0006BC04];Sabre Cat Tooth;2;0.100000;18;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[0006BC02];Bear Claws;2;0.100000;20;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC02];Bear Claws;2;0.100000;20;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[0006BC02];Bear Claws;2;0.100000;20;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[0006BC02];Bear Claws;2;0.100000;20;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[0006BC00];Mudcrab Chitin;2;0.250000;15;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0006BC00];Mudcrab Chitin;2;0.250000;15;MAG_AlchCureDisease "Cure Disease" [MGEF:000AE722];1.000000;0
+[0006BC00];Mudcrab Chitin;2;0.250000;15;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[0006BC00];Mudcrab Chitin;2;0.250000;15;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0006B689];Hagraven Claw;20;0.250000;20;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0006B689];Hagraven Claw;20;0.250000;20;MAG_AlchDamageMagickaDuration "Lingering Damage Magicka" [MGEF:0010DE5F];0.520000;30
+[0006B689];Hagraven Claw;20;0.250000;20;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[0006B689];Hagraven Claw;20;0.250000;20;MAG_AlchFortifyBarter "Fortify Barter" [MGEF:0003EB23];1.330000;300
+[0006AC4A];Jazbay Grapes;1;0.200000;16;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[0006AC4A];Jazbay Grapes;1;0.200000;16;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0006AC4A];Jazbay Grapes;1;0.200000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0006AC4A];Jazbay Grapes;1;0.200000;16;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[0006ABCB];Canis Root;5;0.100000;19;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[0006ABCB];Canis Root;5;0.100000;19;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[0006ABCB];Canis Root;5;0.100000;19;MAG_AlchFortifyMarksman "Fortify Marksman" [MGEF:0003EB1B];3.330000;60
+[0006ABCB];Canis Root;5;0.100000;19;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[00063B5F];Spriggan Sap;15;0.200000;21;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[00063B5F];Spriggan Sap;15;0.200000;21;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[00063B5F];Spriggan Sap;15;0.200000;21;MAG_AlchFortifyArmorRating "Fortify Armor Rating" [MGEF:0003EB1F];6.670000;300
+[00063B5F];Spriggan Sap;15;0.200000;21;MAG_AlchFortifyAlteration "Fortify Alteration Power" [MGEF:0003EB24];6.670000;60
+[00059B86];Nirnroot;10;0.200000;19;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[00059B86];Nirnroot;10;0.200000;19;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[00059B86];Nirnroot;10;0.200000;19;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[00059B86];Nirnroot;10;0.200000;19;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[00057F91];Hanging Moss;1;0.250000;19;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[00057F91];Hanging Moss;1;0.250000;19;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[00057F91];Hanging Moss;1;0.250000;19;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[00057F91];Hanging Moss;1;0.250000;19;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[00052695];Charred Skeever Hide;1;0.500000;15;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00052695];Charred Skeever Hide;1;0.500000;15;MAG_AlchCureDisease "Cure Disease" [MGEF:000AE722];1.000000;0
+[00052695];Charred Skeever Hide;1;0.500000;15;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[00052695];Charred Skeever Hide;1;0.500000;15;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[000516C8];Deathbell;4;0.100000;19;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[000516C8];Deathbell;4;0.100000;19;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[000516C8];Deathbell;4;0.100000;19;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[000516C8];Deathbell;4;0.100000;19;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[0005076E];Juniper Berries;1;0.100000;19;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0005076E];Juniper Berries;1;0.100000;19;MAG_AlchFortifyMarksman "Fortify Marksman" [MGEF:0003EB1B];3.330000;60
+[0005076E];Juniper Berries;1;0.100000;19;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0005076E];Juniper Berries;1;0.100000;19;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[0004DA73];Torchbug Thorax;1;0.100000;17;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[0004DA73];Torchbug Thorax;1;0.100000;17;MAG_AlchDamageMagickaDuration "Lingering Damage Magicka" [MGEF:0010DE5F];0.520000;30
+[0004DA73];Torchbug Thorax;1;0.100000;17;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[0004DA73];Torchbug Thorax;1;0.100000;17;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0004DA25];Blisterwort;12;0.200000;24;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0004DA25];Blisterwort;12;0.200000;24;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[0004DA25];Blisterwort;12;0.200000;24;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0004DA25];Blisterwort;12;0.200000;24;MAG_AlchFortifyArmorRating "Fortify Armor Rating" [MGEF:0003EB1F];6.670000;300
+[0004DA24];Namira's Rot;0;0.250000;18;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[0004DA24];Namira's Rot;0;0.250000;18;MAG_AlchFortifyLockpicking "Fortify Lockpicking" [MGEF:0003EB21];3.330000;60
+[0004DA24];Namira's Rot;0;0.250000;18;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0004DA24];Namira's Rot;0;0.250000;18;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0004DA23];Imp Stool;0;0.300000;21;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[0004DA23];Imp Stool;0;0.300000;21;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[0004DA23];Imp Stool;0;0.300000;21;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[0004DA23];Imp Stool;0;0.300000;21;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0004DA22];White Cap;0;0.300000;18;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[0004DA22];White Cap;0;0.300000;18;MAG_AlchMuffle "Muffle" [MGEF:101FFE18];1.000000;4
+[0004DA22];White Cap;0;0.300000;18;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0004DA22];White Cap;0;0.300000;18;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[0004DA20];Bleeding Crown;10;0.300000;21;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0004DA20];Bleeding Crown;10;0.300000;21;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[0004DA20];Bleeding Crown;10;0.300000;21;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[0004DA20];Bleeding Crown;10;0.300000;21;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0004DA00];Fly Amanita;2;0.100000;19;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0004DA00];Fly Amanita;2;0.100000;19;MAG_AlchFortifyTwoHanded "Fortify Two-handed" [MGEF:0003EB1A];3.330000;60
+[0004DA00];Fly Amanita;2;0.100000;19;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0004DA00];Fly Amanita;2;0.100000;19;MAG_AlchFortifyIllusion "Fortify Illusion Power" [MGEF:0003EB27];3.330000;60
+[0004B0BA];Wheat;5;0.100000;19;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0004B0BA];Wheat;5;0.100000;19;MAG_AlchFortifyOneHanded "Fortify One-handed" [MGEF:0003EB19];3.330000;60
+[0004B0BA];Wheat;5;0.100000;19;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[0004B0BA];Wheat;5;0.100000;19;MAG_AlchDamageMagickaDuration "Lingering Damage Magicka" [MGEF:0010DE5F];0.520000;30
+[00045C28];Lavender;1;0.100000;19;MAG_AlchFortifyArmorRating "Fortify Armor Rating" [MGEF:0003EB1F];6.670000;300
+[00045C28];Lavender;1;0.100000;19;MAG_AlchFortifyStaminaRate "Fortify Stamina Regeneration" [MGEF:0003EB08];2.670000;300
+[00045C28];Lavender;1;0.100000;19;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[00045C28];Lavender;1;0.100000;19;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[0003F7F8];Tundra Cotton;1;0.100000;18;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0003F7F8];Tundra Cotton;1;0.100000;18;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0003F7F8];Tundra Cotton;1;0.100000;18;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[0003F7F8];Tundra Cotton;1;0.100000;18;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0003AD76];Vampire Dust;25;0.200000;16;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[0003AD76];Vampire Dust;25;0.200000;16;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD76];Vampire Dust;25;0.200000;16;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[0003AD76];Vampire Dust;25;0.200000;16;MAG_AlchCureDisease "Cure Disease" [MGEF:000AE722];1.000000;0
+[0003AD73];Glow Dust;20;0.500000;18;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0003AD73];Glow Dust;20;0.500000;18;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[0003AD73];Glow Dust;20;0.500000;18;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0003AD73];Glow Dust;20;0.500000;18;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[0003AD72];Troll Fat;15;1.000000;18;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[0003AD72];Troll Fat;15;1.000000;18;MAG_AlchFortifyTwoHanded "Fortify Two-handed" [MGEF:0003EB1A];3.330000;60
+[0003AD72];Troll Fat;15;1.000000;18;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[0003AD72];Troll Fat;15;1.000000;18;MAG_AlchWaterWalking "Waterwalking" [MGEF:040390E1];0.000000;4
+[0003AD71];Taproot;15;0.500000;16;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[0003AD71];Taproot;15;0.500000;16;MAG_AlchFortifyIllusion "Fortify Illusion Power" [MGEF:0003EB27];3.330000;60
+[0003AD71];Taproot;15;0.500000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0003AD71];Taproot;15;0.500000;16;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD70];Slaughterfish Scales;3;0.100000;17;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[0003AD70];Slaughterfish Scales;3;0.100000;17;MAG_AlchDamageHealthDuration "Lingering Damage Health" [MGEF:0010AA4A];0.270000;30
+[0003AD70];Slaughterfish Scales;3;0.100000;17;MAG_AlchMuffle "Muffle" [MGEF:101FFE18];1.000000;4
+[0003AD70];Slaughterfish Scales;3;0.100000;17;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[0003AD6F];Skeever Tail;3;0.200000;19;MAG_AlchFortifyShouts "Fortify Shouts" [MGEF:0003EB1E];3.330000;60
+[0003AD6F];Skeever Tail;3;0.200000;19;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[0003AD6F];Skeever Tail;3;0.200000;19;MAG_AlchWaterWalking "Waterwalking" [MGEF:040390E1];0.000000;4
+[0003AD6F];Skeever Tail;3;0.200000;19;MAG_AlchFortifyPowerAttacks "Fortify Power Attacks" [MGEF:0003EB29];3.330000;60
+[0003AD6A];Ice Wraith Teeth;30;0.250000;19;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[0003AD6A];Ice Wraith Teeth;30;0.250000;19;MAG_AlchMuffle "Muffle" [MGEF:101FFE18];1.000000;4
+[0003AD6A];Ice Wraith Teeth;30;0.250000;19;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[0003AD6A];Ice Wraith Teeth;30;0.250000;19;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0003AD66];Hagraven Feathers;20;0.100000;16;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0003AD66];Hagraven Feathers;20;0.100000;16;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[0003AD66];Hagraven Feathers;20;0.100000;16;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[0003AD66];Hagraven Feathers;20;0.100000;16;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[0003AD64];Giant's Toe;20;1.000000;22;MAG_AlchBecomeEthereal "Become Ethereal" [MGEF:100F3879];0.000000;4
+[0003AD64];Giant's Toe;20;1.000000;22;MAG_AlchFortifyHealth "Fortify Health" [MGEF:0003EAF3];2.670000;300
+[0003AD64];Giant's Toe;20;1.000000;22;MAG_AlchFortifyCarryWeight "Fortify Carry Weight" [MGEF:0003EB01];6.670000;300
+[0003AD64];Giant's Toe;20;1.000000;22;MAG_AlchFortifyShouts "Fortify Shouts" [MGEF:0003EB1E];3.330000;60
+[0003AD63];Ectoplasm;25;0.100000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD63];Ectoplasm;25;0.100000;17;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[0003AD63];Ectoplasm;25;0.100000;17;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0003AD63];Ectoplasm;25;0.100000;17;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[0003AD61];Briar Heart;20;0.500000;20;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD61];Briar Heart;20;0.500000;20;MAG_AlchFortifyBlock "Fortify Block" [MGEF:0003EB1C];3.330000;60
+[0003AD61];Briar Heart;20;0.500000;20;MAG_AlchParalysis "Paralysis" [MGEF:00073F30];3.330000;10
+[0003AD61];Briar Heart;20;0.500000;20;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0003AD60];Void Salts;125;0.200000;22;MAG_AlchWeaknessShock "Weakness to Shock" [MGEF:00073F2F];6.660000;60
+[0003AD60];Void Salts;125;0.200000;22;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[0003AD60];Void Salts;125;0.200000;22;MAG_AlchBecomeEthereal "Become Ethereal" [MGEF:100F3879];0.000000;4
+[0003AD60];Void Salts;125;0.200000;22;MAG_AlchFortifyMagicka "Fortify Magicka" [MGEF:0003EAF8];2.670000;300
+[0003AD5F];Frost Salts;100;0.250000;17;MAG_AlchWeaknessFire "Weakness to Fire" [MGEF:00073F2D];6.660000;60
+[0003AD5F];Frost Salts;100;0.250000;17;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[0003AD5F];Frost Salts;100;0.250000;17;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD5F];Frost Salts;100;0.250000;17;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[0003AD5E];Fire Salts;50;0.250000;16;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[0003AD5E];Fire Salts;50;0.250000;16;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0003AD5E];Fire Salts;50;0.250000;16;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[0003AD5E];Fire Salts;50;0.250000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[0003AD5D];Falmer Ear;10;0.200000;16;MAG_AlchWaterWalking "Waterwalking" [MGEF:040390E1];0.000000;4
+[0003AD5D];Falmer Ear;10;0.200000;16;MAG_AlchFrenzy "Frenzy" [MGEF:00073F29];3.330000;30
+[0003AD5D];Falmer Ear;10;0.200000;16;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[0003AD5D];Falmer Ear;10;0.200000;16;MAG_AlchFortifyLockpicking "Fortify Lockpicking" [MGEF:0003EB21];3.330000;60
+[0003AD5B];Daedra Heart;250;0.500000;17;MAG_AlchRestoreHealth "Restore Health" [MGEF:0003EB15];0.960000;10
+[0003AD5B];Daedra Heart;250;0.500000;17;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[0003AD5B];Daedra Heart;250;0.500000;17;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0003AD5B];Daedra Heart;250;0.500000;17;MAG_AlchFear "Fear" [MGEF:00073F20];3.330000;30
+[0003AD56];Chaurus Eggs;10;0.200000;18;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[0003AD56];Chaurus Eggs;10;0.200000;18;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[0003AD56];Chaurus Eggs;10;0.200000;18;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0003AD56];Chaurus Eggs;10;0.200000;18;MAG_AlchInvisibillity "Invisibility" [MGEF:0003EB3D];0.000000;4
+[00034D32];Frost Mirriam;1;0.100000;18;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[00034D32];Frost Mirriam;1;0.100000;18;MAG_AlchFortifySneak "Fortify Sneak" [MGEF:0003EB22];3.330000;60
+[00034D32];Frost Mirriam;1;0.100000;18;MAG_AlchSilence "Silence" [MGEF:00073F2B];3.330000;30
+[00034D32];Frost Mirriam;1;0.100000;18;MAG_AlchFortifyUnarmed "Fortify Unarmed" [MGEF:0003EB1D];3.330000;60
+[00034D31];Elves Ear;10;0.100000;18;MAG_AlchRestoreMagicka "Restore Magicka" [MGEF:0003EB17];0.960000;10
+[00034D31];Elves Ear;10;0.100000;18;MAG_AlchFortifyMarksman "Fortify Marksman" [MGEF:0003EB1B];3.330000;60
+[00034D31];Elves Ear;10;0.100000;18;MAG_AlchWeaknessFrost "Weakness to Frost" [MGEF:00073F2E];6.660000;60
+[00034D31];Elves Ear;10;0.100000;18;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[00034D22];Garlic;1;0.250000;40;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[00034D22];Garlic;1;0.250000;40;MAG_AlchFortifyStamina "Fortify Stamina" [MGEF:0003EAF9];2.670000;300
+[00034D22];Garlic;1;0.250000;40;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[00034D22];Garlic;1;0.250000;40;MAG_AlchFortifyHealRate "Fortify Health Regeneration" [MGEF:0003EB06];2.670000;300
+[00034CDF];Salt Pile;2;0.200000;16;MAG_AlchReflectDamage "Reflect Damage" [MGEF:00073F51];2.670000;60
+[00034CDF];Salt Pile;2;0.200000;16;MAG_AlchFortifyRestoration "Fortify Restoration Power" [MGEF:0003EB28];3.330000;60
+[00034CDF];Salt Pile;2;0.200000;16;MAG_AlchBurden "Burden" [MGEF:00073F25];3.330000;60
+[00034CDF];Salt Pile;2;0.200000;16;MAG_AlchFortifyMagickaRate "Fortify Magicka Regeneration" [MGEF:0003EB07];2.670000;300
+[00034CDD];Bone Meal;5;0.500000;18;MAG_AlchFortifyConjuration "Fortify Conjuration Power" [MGEF:0003EB25];6.670000;60
+[00034CDD];Bone Meal;5;0.500000;18;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[00034CDD];Bone Meal;5;0.500000;18;MAG_AlchBecomeEthereal "Become Ethereal" [MGEF:100F3879];0.000000;4
+[00034CDD];Bone Meal;5;0.500000;18;MAG_AlchCalm "Calm" [MGEF:00073F23];3.330000;30
+[0002F44C];Nightshade;8;0.100000;16;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];0.440000;10
+[0002F44C];Nightshade;8;0.100000;16;MAG_AlchDamageArmor "Damage Armor" [MGEF:00073F27];19.950001;60
+[0002F44C];Nightshade;8;0.100000;16;MAG_AlchDamageStaminaDuration "Lingering Damage Stamina" [MGEF:0010DE5E];0.520000;30
+[0002F44C];Nightshade;8;0.100000;16;MAG_AlchFortifyDestruction "Fortify Destruction Power" [MGEF:0003EB26];3.330000;60
+[00023D77];Chicken's Egg;2;0.500000;35;MAG_AlchResistMagic "Resist Magic" [MGEF:00039E51];1.670000;300
+[00023D77];Chicken's Egg;2;0.500000;35;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[00023D77];Chicken's Egg;2;0.500000;35;MAG_AlchWaterbreathing "Waterbreathing" [MGEF:0003AC2D];0.000000;4
+[00023D77];Chicken's Egg;2;0.500000;35;MAG_AlchDamageStaminaDuration "Lingering Damage Stamina" [MGEF:0010DE5E];0.520000;30
+[00023D6F];Pine Thrush Egg;2;0.500000;18;MAG_AlchRestoreStamina "Restore Stamina" [MGEF:0003EB16];0.960000;10
+[00023D6F];Pine Thrush Egg;2;0.500000;18;MAG_AlchFortifyLockpicking "Fortify Lockpicking" [MGEF:0003EB21];3.330000;60
+[00023D6F];Pine Thrush Egg;2;0.500000;18;MAG_AlchFortifyMovementSpeed "Fortify Speed" [MGEF:10246C21];1.330000;60
+[00023D6F];Pine Thrush Egg;2;0.500000;18;MAG_AlchWeaknessPoison "Weakness to Poison" [MGEF:00090042];6.660000;60
+[0001BCBC];Jarrin Root;10;0.500000;20;MAG_AlchDamageHealth "Damage Health" [MGEF:0003EB42];4.400000;10
+[0001BCBC];Jarrin Root;10;0.500000;20;MAG_AlchDamageMagicka "Damage Magicka" [MGEF:0003A2B6];0.880000;10
+[0001BCBC];Jarrin Root;10;0.500000;20;MAG_AlchDamageStamina "Damage Stamina" [MGEF:0003A2C6];0.880000;10
+[0001BCBC];Jarrin Root;10;0.500000;20;MAG_AlchDamageWeapon "Damage Weapon" [MGEF:00073F26];3.330000;60
+[0001B3BD];Snowberries;4;0.100000;17;MAG_AlchResistFire "Resist Fire" [MGEF:0003EAEA];3.330000;60
+[0001B3BD];Snowberries;4;0.100000;17;MAG_AlchFortifySneakAttacks "Fortify Sneak Attacks" [MGEF:0003EB18];3.330000;60
+[0001B3BD];Snowberries;4;0.100000;17;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[0001B3BD];Snowberries;4;0.100000;17;MAG_AlchResistShock "Resist Shock" [MGEF:0003EAEC];3.330000;60
+[000134AA];Thistle Branch;1;0.100000;29;MAG_AlchResistFrost "Resist Frost" [MGEF:0003EAEB];3.330000;60
+[000134AA];Thistle Branch;1;0.100000;29;MAG_AlchCommand "Command" [MGEF:00073F2C];3.330000;30
+[000134AA];Thistle Branch;1;0.100000;29;MAG_AlchResistPoison "Resist Poison" [MGEF:00090041];3.330000;60
+[000134AA];Thistle Branch;1;0.100000;29;MAG_AlchMuffle "Muffle" [MGEF:101FFE18];1.000000;4
