@@ -39,7 +39,15 @@
   display: none;
 }
 
-/* Обёртка карточки зелья: фон и рамка охватывают и карточку, и кнопки */
+/* Список "Мои зелья" — не выходит за колонку */
+#favorites-list {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Обёртка карточки зелья: фон и рамка охватывают и карточку, и кнопки.
+   max-width/min-width не дают выйти за пределы колонки. */
 .fav-item {
   display: flex;
   align-items: stretch;
@@ -47,17 +55,24 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* Внутри .fav-item карточка без собственных рамки и фона */
+/* Внутри .fav-item карточка без собственных рамки и фона.
+   flex: 1 1 0 + min-width: 0 + overflow: hidden — карточка сжимается,
+   а не растягивается под содержимое. */
 .fav-item .combo-card {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
   background: transparent;
   border: none;
   border-radius: 0;
   padding: 10px 12px;
   position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 /* Правая колонка с кнопками — внутри рамки */
@@ -69,6 +84,7 @@
   padding: 8px 6px;
   flex-shrink: 0;
   background: transparent;
+  min-width: 0;
 }
 
 /* Группа ▲/▼ — по центру */
@@ -129,6 +145,8 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 4px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .potion-title-row .potion-icon {
@@ -138,12 +156,19 @@
 .potion-title-row .price {
   margin-left: auto;
   flex-shrink: 0;
+  white-space: nowrap;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Название зелья — как текст, пока не наведёшь/не в фокусе */
+/* Название зелья — как текст, пока не наведёшь/не в фокусе.
+   width: 0 + flex: 1 1 0 — отменяет intrinsic width у input (size=20). */
 .potion-name-input {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  width: 0;
   min-width: 0;
+  max-width: 100%;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
@@ -153,6 +178,7 @@
   padding: 4px 6px;
   outline: none;
   transition: border-color 0.15s ease, background 0.15s ease;
+  box-sizing: border-box;
 }
 
 /* При наведении — лёгкая рамка/фон, намёк на редактируемость */
@@ -181,11 +207,15 @@
   flex-shrink: 0;
 }
 
-/* Ингредиенты в "Моих зельях" — отдельная строка */
+/* Ингредиенты в "Моих зельях" — отдельная строка, с переносом */
 .fav-item .ing-names {
   font-weight: 600;
   font-size: 0.88rem;
   margin-bottom: 4px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
 }
 
 /* Подтверждение удаления из избранного (в "Моих зельях") */
