@@ -384,3 +384,55 @@ body {
 .effect-btn.addable .effect-icon {
   opacity: 1;
 }
+
+/* Карточка комбинации — относительное позиционирование для звёздочки */
+.combo-card {
+  position: relative;
+}
+
+/* Кнопка-звёздочка в правом нижнем углу карточки комбинации */
+.combo-card .fav-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.combo-card .fav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.combo-card .fav-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(212, 175, 55, 0.12);
+}
+
+/* Звёздочка в карточке ингредиента (некликабельная) */
+.ingredient-card {
+  position: relative;
+}
+
+.ingredient-card .fav-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--accent);
+  pointer-events: none;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(212, 175, 55, 0.5);
+}

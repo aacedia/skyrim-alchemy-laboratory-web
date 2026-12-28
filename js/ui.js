@@ -13,6 +13,7 @@
     getIcon,
   } = window.Alchemy.config;
   const { findCombos } = window.Alchemy.combos;
+  const favorites = window.Alchemy.favorites;
 
   // DOM
   const effectsGrid = document.getElementById("effects-grid");
@@ -24,12 +25,7 @@
   function renderEffectsGrid(state) {
     effectsGrid.innerHTML = "";
 
-    // Сортировка — из js/sort.js (жёстко заданный порядок)
     const allEffects = window.Alchemy.sort.getSortedEffectIds();
-
-    // При 2 выбранных эффектах все добавляемые третьи — зелёные
-    // (и через пару, и через тройку).
-    // При 1 выбранном: пара — зелёный, только тройка — белый.
     const greenAllAddable = state.selectedEffects.size === 2;
 
     for (const effId of allEffects) {
@@ -43,8 +39,6 @@
       const isGreen = isAddablePair || (greenAllAddable && isTripleOnly);
       const isTripleOnlyStyled = isTripleOnly && !greenAllAddable;
 
-      // Иконка эффекта (septim / book / shield / sword / stealth / utility
-      // / ghost / boot / backpack) или кружок ресурса (health / magicka / stamina)
       const icon = getIcon(effId);
       let rightEl = "";
       if (icon) {
@@ -100,6 +94,9 @@
       return;
     }
 
+    // FormID ингредиентов, входящих в избранные связки
+    const favFormIds = favorites.getFavoriteIngredientFormIds();
+
     for (const ing of matched) {
       const card = document.createElement("div");
       card.className = "ingredient-card";
@@ -112,10 +109,16 @@
         })
         .join("");
 
+      const isFav = favFormIds.has(ing.formId);
+      const favMark = isFav
+        ? `<span class="fav-mark" title="Входит в избранную связку">★</span>`
+        : "";
+
       card.innerHTML = `
         <div class="name">${ing.name}</div>
         <div class="meta">FormID: ${ing.formId} · Цена: ${ing.value}</div>
         <div class="effects">${effectChips}</div>
+        ${favMark}
       `;
       ingredientsListEl.appendChild(card);
     }
@@ -162,13 +165,25 @@
         })
         .join("");
 
+      const isFav = favorites.isFavorite(combo);
+
       card.innerHTML = `
         <div class="combo-header">
           <span class="ing-names">${combo.map((i) => i.name).join(" + ")}</span>
           <span class="price">${price} <img class="septim-icon" src="img/septim.png" alt="септимы" title="Септимы" /></span>
         </div>
         <div class="combo-effects">${effectsChips}</div>
+        <button class="fav-btn ${isFav ? "active" : ""}" type="button" title="${isFav ? "Убрать из избранного" : "В избранное"}">★</button>
       `;
+      const favBtn = card.querySelector(".fav-btn");
+      favBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        favorites.toggleFavorite(combo);
+        // Перерисовываем, чтобы обновить и карточку, и звёздочки у ингредиентов
+        renderCombinations(state);
+        renderIngredients(state);
+      });
+
       combinationsListEl.appendChild(card);
     }
   }
