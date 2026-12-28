@@ -410,3 +410,28 @@ body {
 .ingredient-card.favorite:hover {
   border-color: rgba(212, 175, 55, 0.8);
 }
+
+/* Строка поиска ингредиентов */
+.ingredients-search {
+  margin-bottom: 10px;
+}
+
+.ingredients-search input {
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.ingredients-search input::placeholder {
+  color: var(--muted);
+}
+
+.ingredients-search input:focus {
+  border-color: var(--accent);
+}

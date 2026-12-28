@@ -81,6 +81,7 @@
     ingredientsListEl.innerHTML = "";
 
     const onlySelected = !!state.onlySelectedIngredients;
+    const query = (state.ingredientsSearch || "").trim().toLowerCase();
 
     if (onlySelected && state.selectedEffects.size === 0) {
       ingredientsListEl.innerHTML = "<em>Выберите хотя бы один эффект</em>";
@@ -96,6 +97,13 @@
       matched = INGREDIENTS.slice();
     }
 
+    // Фильтр по поиску (по названию, регистронезависимо)
+    if (query) {
+      matched = matched.filter((ing) =>
+        ing.name.toLowerCase().includes(query)
+      );
+    }
+
     const favFormIds = favorites.getFavoriteIngredientFormIds();
 
     // Сортировка: сначала избранные, потом остальные; внутри — по алфавиту
@@ -107,7 +115,7 @@
     });
 
     if (matched.length === 0) {
-      ingredientsListEl.innerHTML = "<em>Нет ингредиентов</em>";
+      ingredientsListEl.innerHTML = "<em>Ничего не найдено</em>";
       return;
     }
 

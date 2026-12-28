@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skyrim Alchemy Calculator</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="layout">
     <section class="col-left">
@@ -27,6 +29,9 @@
             <input type="checkbox" id="only-selected-toggle" />
             <span>Только с выбранными эффектами</span>
           </label>
+        </div>
+        <div class="ingredients-search">
+          <input type="text" id="ingredients-search-input" placeholder="Поиск по названию…" autocomplete="off" />
         </div>
         <div id="ingredients-list" class="ingredients-list">
           <em>Выберите хотя бы один эффект</em>
@@ -62,4 +67,5 @@
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

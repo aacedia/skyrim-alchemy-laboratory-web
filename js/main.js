@@ -11,6 +11,7 @@
     selectedEffects: new Set(),
     pureOnly: true,                 // "Чистые зелья" — включено по умолчанию
     onlySelectedIngredients: false, // "Только с выбранными эффектами" — выключено
+    ingredientsSearch: "",          // строка поиска по ингредиентам
     addableByPair: new Set(),
     addableByTripleOnly: new Set(),
     incompatibleEffects: new Set(),
@@ -60,8 +61,20 @@
     });
   }
 
+  function bindIngredientsSearch() {
+    const input = document.getElementById("ingredients-search-input");
+    if (!input) return;
+    input.value = state.ingredientsSearch;
+    input.addEventListener("input", () => {
+      state.ingredientsSearch = input.value;
+      // Перерисовываем только ингредиенты — остальное не зависит от поиска
+      ui.renderIngredients(state);
+    });
+  }
+
   // Старт
   bindPureToggle();
   bindOnlySelectedToggle();
+  bindIngredientsSearch();
   renderAll();
 })();
