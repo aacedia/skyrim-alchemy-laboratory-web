@@ -46,11 +46,12 @@ SKIP_DIRS = {
     "dist", "build", ".idea", ".vscode",
     "temp", "ai-bundles",
     "img",          # картинки — не текстовые
+    "data",         # data/ — не попадает в бандлы (ingredients.js, cache.js и т.п.)
 }
 
 DEFAULT_OUTPUT_NAMES = (
-    "out-data.txt",
     "out-js.txt",
+    "out-ui.txt",
     "out-css.txt",
     "out-html.txt",
     "out-docs.txt",
@@ -64,6 +65,10 @@ SKIP_FILES = set(DEFAULT_OUTPUT_NAMES) | {
     THIS_SCRIPT_NAME,
 }
 
+# Файлы, которые нужно исключить по относительному пути (а не по имени).
+# Сейчас всё, что нужно, исключено через SKIP_DIRS (data/).
+SKIP_PATHS: set[str] = set()
+
 SKIP_FILE_PATTERNS = (
     re.compile(r"\.min\.(?:js|css)$", re.IGNORECASE),
     re.compile(r"\.map$", re.IGNORECASE),
@@ -73,9 +78,6 @@ SKIP_FILE_PATTERNS = (
 # Приоритет внутри бандла (чем меньше — тем раньше).
 PRIORITY = {
     "index.html": 0,
-    # data
-    "data/ingredients.js": 10,
-    "data/cache.js": 11,
     # js
     "js/config.js": 20,
     "js/cache.js": 21,
@@ -83,8 +85,14 @@ PRIORITY = {
     "js/analysis.js": 23,
     "js/sort.js": 24,
     "js/favorites.js": 25,
-    "js/ui.js": 30,
     "js/main.js": 40,
+    # js/ui
+    "js/ui/ui-utils.js": 50,
+    "js/ui/ui-effects.js": 51,
+    "js/ui/ui-ingredients.js": 52,
+    "js/ui/ui-combos.js": 53,
+    "js/ui/ui-favorites.js": 54,
+    "js/ui/ui-core.js": 55,
     # css
     "styles/base.css": 100,
     "styles/controls.css": 101,
@@ -196,6 +204,11 @@ def iter_text_files(root: Path, max_file_size: int, stats: ScanStats, out_dir: P
             path = current / name
             if not is_text_file(path) or path.is_symlink():
                 continue
+
+            rel = path.relative_to(root).as_posix()
+            if rel in SKIP_PATHS:
+                continue
+
             if is_inside(path, out_dir):
                 stats.skipped_output += 1
                 continue
@@ -231,10 +244,10 @@ def priority_key(path: Path, root: Path) -> tuple[int, str]:
 
 
 def bundle_matches(kind: str, rel: str) -> bool:
-    if kind == "data":
-        return rel.startswith("data/")
     if kind == "js":
-        return rel.startswith("js/")
+        return rel.startswith("js/") and not rel.startswith("js/ui/")
+    if kind == "ui":
+        return rel.startswith("js/ui/")
     if kind == "css":
         return rel.startswith("styles/") or rel == "style.css"
     if kind == "html":
@@ -276,8 +289,7 @@ def write_bundle(
         rel = path.relative_to(root).as_posix()
         payloads.append((rel, block))
 
-    toc_lines = [f"{i:>4}. {rel}" for i,
-                 rel in enumerate((r for r, _ in payloads), 1)]
+    toc_lines = [f"{i:>4}. {rel}" for i, rel in enumerate((r for r, _ in payloads), 1)]
     toc = "\n".join(toc_lines)
     prefix = (
         f"PROJECT: {root.name}\n"
@@ -318,16 +330,15 @@ def write_bundle(
 
 
 BUNDLE_SPECS = (
-    ("out-data.txt",  "DATA — ingredients.js, cache.js", "data"),
-    ("out-js.txt",    "JS — вся логика приложения", "js"),
+    ("out-js.txt",    "JS — логика приложения (без ui/)", "js"),
+    ("out-ui.txt",    "UI — модули js/ui/*", "ui"),
     ("out-css.txt",   "CSS — стили", "css"),
     ("out-html.txt",  "HTML — index.html", "html"),
     ("out-docs.txt",  "DOCS — README, TESTING, .gitignore", "docs"),
 )
 
 ALL_BUNDLE_GROUPS = (
-    ("out-all-1.txt", "ALL (часть 1) — data, js, css, html",
-     {"data", "js", "css", "html"}),
+    ("out-all-1.txt", "ALL (часть 1) — js, ui, css, html", {"js", "ui", "css", "html"}),
     ("out-all-2.txt", "ALL (часть 2) — docs, tools", {"docs", "tools"}),
 )
 
@@ -345,8 +356,7 @@ def main() -> int:
         return 2
 
     scan_stats = ScanStats()
-    all_files = list(iter_text_files(
-        root, args.max_file_size, scan_stats, out_dir))
+    all_files = list(iter_text_files(root, args.max_file_size, scan_stats, out_dir))
     all_files.sort(key=lambda path: priority_key(path, root))
 
     print(f"Проект: {root}")
@@ -423,3 +433,4 @@ if __name__ == "__main__":
         import traceback
         traceback.print_exc()
         raise
+    
