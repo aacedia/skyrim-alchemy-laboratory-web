@@ -18,7 +18,7 @@ from collections import OrderedDict, defaultdict
 
 
 # ---------- Классификация эффектов (должна совпадать с js/config.js) ----------
-NEGATIVE_PATTERNS = ("Damage", "Ravage", "Weakness", "LingeringDamage")
+# Отрицательные по точному ID
 NEGATIVE_EXACT = {
     "MAG_AlchFear",
     "MAG_AlchFrenzy",
@@ -30,9 +30,18 @@ NEGATIVE_EXACT = {
     "MAG_AlchCommand",
 }
 
+# Отрицательные по подстроке (но не Damage — для него отдельное правило)
+NEGATIVE_PATTERNS = ("Ravage", "Weakness", "LingeringDamage")
+
 
 def is_negative(eff_id: str) -> bool:
+    # Reflect Damage — положительный эффект (не путать с Damage *)
+    if eff_id == "MAG_AlchReflectDamage":
+        return False
     if eff_id in NEGATIVE_EXACT:
+        return True
+    # Damage * — только если ID начинается с MAG_AlchDamage
+    if eff_id.startswith("MAG_AlchDamage"):
         return True
     for p in NEGATIVE_PATTERNS:
         if p in eff_id:
@@ -110,6 +119,28 @@ def _process_combo(common, is_pair, single_pair, single_triple,
             key = (e1, e2) if e1 < e2 else (e2, e1)
             rest = common - {e1, e2}
             target_pair[key].update(rest)
+
+
+def _process_triple(common, triple_pair):
+    """
+    Для связки с множеством эффектов `common` (обычно 3–4):
+    каждая тройка эффектов получает остальные как "четвёртые".
+    """
+    common_list = list(common)
+    L = len(common_list)
+    if L < 4:
+        # Если эффектов < 4, добавить четвёртый нельзя — пропускаем
+        return
+    for i in range(L):
+        e1 = common_list[i]
+        for j in range(i + 1, L):
+            e2 = common_list[j]
+            for k in range(j + 1, L):
+                e3 = common_list[k]
+                key = tuple(sorted((e1, e2, e3)))
+                rest = common - {e1, e2, e3}
+                if rest:
+                    triple_pair[key].update(rest)
 
 
 def build_cache(effects, ingredients):
@@ -279,28 +310,6 @@ def build_cache(effects, ingredients):
                 triple[f"{a}|{b}|{c}|a|{sign}"] = {"pair": sorted(tp)}
 
     return {"single": single, "pair": pair, "triple": triple}
-
-
-def _process_triple(common, triple_pair):
-    """
-    Для связки с множеством эффектов `common` (обычно 3–4):
-    каждая тройка эффектов получает остальные как "четвёртые".
-    """
-    common_list = list(common)
-    L = len(common_list)
-    if L < 4:
-        # Если эффектов < 4, добавить четвёртый нельзя — пропускаем
-        return
-    for i in range(L):
-        e1 = common_list[i]
-        for j in range(i + 1, L):
-            e2 = common_list[j]
-            for k in range(j + 1, L):
-                e3 = common_list[k]
-                key = tuple(sorted((e1, e2, e3)))
-                rest = common - {e1, e2, e3}
-                if rest:
-                    triple_pair[key].update(rest)
 
 
 # ---------- Запись файлов ----------

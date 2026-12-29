@@ -43,6 +43,7 @@
         "Fortify Power Attacks",
         "Fortify Two-handed",
         "Fortify Unarmed",
+        "Reflect Damage",
 
         // --- Скрытность ---
         "Invisibility",
@@ -80,7 +81,6 @@
         "Lingering Damage Magicka",
         "Lingering Damage Stamina",
         "Paralysis",
-        "Reflect Damage",
         "Silence",
         "Weakness to Fire",
         "Weakness to Frost",

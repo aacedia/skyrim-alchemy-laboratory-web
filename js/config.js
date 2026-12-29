@@ -20,7 +20,7 @@
   // ---------- Отрицательные эффекты ----------
   // Показываем в конце сетки, красноватым.
   const NEGATIVE_EFFECT_PATTERNS = [
-    /Damage/i,
+    /^MAG_AlchDamage/i,
     /Ravage/i,
     /Weakness/i,
     /LingeringDamage/i,
@@ -73,7 +73,7 @@
     }
 
     // Боевые навыки -> меч
-    if (/FortifyBlock|FortifyPowerAttacks|FortifyTwoHanded|FortifyOneHanded|FortifyUnarmed|FortifyMarksman/i.test(effId)) {
+    if (/FortifyBlock|FortifyPowerAttacks|FortifyTwoHanded|FortifyOneHanded|FortifyUnarmed|FortifyMarksman|ReflectDamage/i.test(effId)) {
       return "img/sword.png";
     }
 
