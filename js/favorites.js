@@ -416,6 +416,100 @@
         return next;
     }
 
+    // ---------- Экспорт / импорт ----------
+    /**
+     * Возвращает объект для сохранения в JSON:
+     *   { version, favorites, names, order, icons }
+     */
+    function exportToJson() {
+        return {
+            version: 1,
+            favorites: [...favorites],
+            names: { ...names },
+            order: [...order],
+            icons: { ...customIcons },
+        };
+    }
+
+    /**
+     * Импортирует данные из объекта JSON.
+     * Заменяет текущие избранное, названия, порядок и иконки.
+     * @param {object} data
+     * @returns {{ ok: boolean, error?: string }}
+     */
+    function importFromJson(data) {
+        if (!data || typeof data !== "object") {
+            return { ok: false, error: "Некорректный JSON: ожидается объект" };
+        }
+        const fav = data.favorites;
+        if (!Array.isArray(fav)) {
+            return { ok: false, error: "Некорректный JSON: нет массива favorites" };
+        }
+
+        // Проверяем, что все ключи — строки, и что ингредиенты существуют
+        const validKeys = [];
+        for (const key of fav) {
+            if (typeof key !== "string") continue;
+            const formIds = key.split("|");
+            let ok = true;
+            for (const formId of formIds) {
+                if (!window.INGREDIENTS.some((i) => i.formId === formId)) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) validKeys.push(key);
+        }
+
+        favorites = new Set(validKeys);
+
+        // Названия — только для существующих ключей
+        names = {};
+        if (data.names && typeof data.names === "object") {
+            for (const [key, value] of Object.entries(data.names)) {
+                if (favorites.has(key) && typeof value === "string") {
+                    names[key] = value;
+                }
+            }
+        }
+
+        // Порядок — только для существующих ключей
+        order = [];
+        if (Array.isArray(data.order)) {
+            const seen = new Set();
+            for (const key of data.order) {
+                if (typeof key === "string" && favorites.has(key) && !seen.has(key)) {
+                    order.push(key);
+                    seen.add(key);
+                }
+            }
+        }
+        // Добавляем ключи, которых нет в order
+        syncOrder();
+
+        // Иконки — только для существующих ключей и валидных чисел
+        customIcons = {};
+        if (data.icons && typeof data.icons === "object") {
+            for (const [key, value] of Object.entries(data.icons)) {
+                if (
+                    favorites.has(key) &&
+                    typeof value === "number" &&
+                    value >= 0 &&
+                    value < POTION_ICON_COUNT
+                ) {
+                    customIcons[key] = value;
+                }
+            }
+        }
+
+        save();
+        saveNames();
+        saveOrder();
+        saveIcons();
+
+        return { ok: true };
+    }
+
     // ---------- Инициализация ----------
     load();
     loadMeta();
@@ -436,5 +530,7 @@
         cyclePotionIcon,
         isIconEffectBound,
         POTION_ICON_COUNT,
+        exportToJson,
+        importFromJson,
     };
 })();

@@ -265,3 +265,37 @@
   border-radius: 8px;
   border: 1px solid var(--border);
 }
+
+.favorites-io {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.io-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.io-btn:hover {
+  border-color: var(--accent);
+}
+
+.io-btn img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  pointer-events: none;
+  margin: 0;
+}

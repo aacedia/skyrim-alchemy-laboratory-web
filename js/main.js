@@ -102,11 +102,76 @@
     });
   }
 
+  // ---------- Сохранение / загрузка "Моих зелий" ----------
+  function bindFavoritesIO() {
+    const saveBtn = document.getElementById("favorites-save-btn");
+    const loadBtn = document.getElementById("favorites-load-btn");
+    const loadInput = document.getElementById("favorites-load-input");
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const data = window.Alchemy.favorites.exportToJson();
+        const json = JSON.stringify(data, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.download = `skyrim-alchemy-my-potions-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    if (loadBtn && loadInput) {
+      loadBtn.addEventListener("click", () => {
+        loadInput.value = "";
+        loadInput.click();
+      });
+
+      loadInput.addEventListener("change", () => {
+        const file = loadInput.files && loadInput.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          let parsed;
+          try {
+            parsed = JSON.parse(String(reader.result));
+          } catch (e) {
+            alert("Не удалось прочитать JSON: " + e.message);
+            return;
+          }
+
+          const ok = confirm(
+            "Заменить текущий список «Моих зелий» данными из файла?"
+          );
+          if (!ok) return;
+
+          const result = window.Alchemy.favorites.importFromJson(parsed);
+          if (!result.ok) {
+            alert("Ошибка импорта: " + (result.error || "неизвестная ошибка"));
+            return;
+          }
+
+          renderAll();
+        };
+        reader.onerror = () => {
+          alert("Не удалось прочитать файл");
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    }
+  }
+
   // ---------- Старт ----------
   bindPureToggle();
   bindOnlySelectedToggle();
   bindIngredientsSearch();
   bindResetEffects();
   bindFavoritesToggle();
+  bindFavoritesIO();
   renderAll();
 })();

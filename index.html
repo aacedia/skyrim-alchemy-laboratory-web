@@ -22,6 +22,15 @@
             <span>Мои зелья</span>
             <span class="chevron" id="favorites-chevron">▸</span>
           </button>
+          <div class="favorites-io">
+            <button id="favorites-save-btn" class="io-btn" type="button" title="Сохранить в файл">
+              <img src="img/ui-save.png" alt="Сохранить" />
+            </button>
+            <button id="favorites-load-btn" class="io-btn" type="button" title="Загрузить из файла">
+              <img src="img/ui-load.png" alt="Загрузить" />
+            </button>
+            <input id="favorites-load-input" type="file" accept=".json,application/json" hidden />
+          </div>
         </div>
         <div id="favorites-list" class="combinations-list">
           <em>Пока ничего не добавлено в избранное</em>
