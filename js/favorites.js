@@ -267,41 +267,27 @@
     }
 
     // ---------- Иконка зелья ----------
-    // Приоритет (сверху вниз):
-    //   1. Cure Disease                           -> potionCure.jpg
-    //   2. Fortify Barter                         -> potionBarter.jpg
-    //   3. Fortify Speed                          -> potionSpeed.jpg
-    //   4. Become Ethereal                        -> potionEthereal.jpg
-    //   5. Fortify Armor Rating                   -> potionArmor.jpg
-    //   6. Restore Health                         -> potionH.jpg
-    //   7. Restore Magicka                        -> potionM.jpg
-    //   8. Restore Stamina                        -> potionS.jpg
-    //   9. Fortify Health / Health Regeneration   -> potionHF.jpg
-    //  10. Fortify Stamina / Stamina Regeneration -> potionSF.jpg
-    //  11. Fortify Magicka / Magicka Regeneration -> potionMF.jpg
-    //  12. иначе — potion1..potion20 по хешу комбинации
-    const CURE_DISEASE = new Set(["MAG_AlchCureDisease"]);
-    const FORTIFY_BARTER = new Set(["MAG_AlchFortifyBarter"]);
-    const FORTIFY_SPEED = new Set(["MAG_AlchFortifyMovementSpeed"]);
-    const BECOME_ETHEREAL = new Set(["MAG_AlchBecomeEthereal"]);
-    const FORTIFY_ARMOR = new Set(["MAG_AlchFortifyArmorRating"]);
-
-    const RESTORE_HEALTH = new Set(["MAG_AlchRestoreHealth"]);
-    const RESTORE_MAGICKA = new Set(["MAG_AlchRestoreMagicka"]);
-    const RESTORE_STAMINA = new Set(["MAG_AlchRestoreStamina"]);
-
-    const FORTIFY_HEALTH = new Set([
-        "MAG_AlchFortifyHealth",
-        "MAG_AlchFortifyHealRate",
-    ]);
-    const FORTIFY_STAMINA = new Set([
-        "MAG_AlchFortifyStamina",
-        "MAG_AlchFortifyStaminaRate",
-    ]);
-    const FORTIFY_MAGICKA = new Set([
-        "MAG_AlchFortifyMagicka",
-        "MAG_AlchFortifyMagickaRate",
-    ]);
+    // Порядок в массиве = приоритет (сверху вниз).
+    // Каждый элемент: { icon, effects } — если у зелья есть хотя бы один
+    // эффект из effects, возвращается icon.
+    const POTION_ICONS = [
+        { icon: "img/potionCure.jpg", effects: ["MAG_AlchCureDisease"] },
+        { icon: "img/potionBarter.jpg", effects: ["MAG_AlchFortifyBarter"] },
+        { icon: "img/potionSpeed.jpg", effects: ["MAG_AlchFortifyMovementSpeed"] },
+        { icon: "img/potionEthereal.jpg", effects: ["MAG_AlchBecomeEthereal"] },
+        { icon: "img/potionResistMagic.jpg", effects: ["MAG_AlchResistMagic"] },
+        { icon: "img/potionResistShock.jpg", effects: ["MAG_AlchResistShock"] },
+        { icon: "img/potionResistFrost.jpg", effects: ["MAG_AlchResistFrost"] },
+        { icon: "img/potionResistFire.jpg", effects: ["MAG_AlchResistFire"] },
+        { icon: "img/potionResistPoison.jpg", effects: ["MAG_AlchResistPoison"] },
+        { icon: "img/potionArmor.jpg", effects: ["MAG_AlchFortifyArmorRating"] },
+        { icon: "img/potionH.jpg", effects: ["MAG_AlchRestoreHealth"] },
+        { icon: "img/potionM.jpg", effects: ["MAG_AlchRestoreMagicka"] },
+        { icon: "img/potionS.jpg", effects: ["MAG_AlchRestoreStamina"] },
+        { icon: "img/potionHF.jpg", effects: ["MAG_AlchFortifyHealth", "MAG_AlchFortifyHealRate"] },
+        { icon: "img/potionSF.jpg", effects: ["MAG_AlchFortifyStamina", "MAG_AlchFortifyStaminaRate"] },
+        { icon: "img/potionMF.jpg", effects: ["MAG_AlchFortifyMagicka", "MAG_AlchFortifyMagickaRate"] },
+    ];
 
     /**
      * Эффекты связки (у >=2 ингредиентов).
@@ -337,27 +323,6 @@
     }
 
     /**
-     * Привязана ли иконка к эффекту (нельзя менять вручную).
-     * @param {Array} combo
-     * @returns {boolean}
-     */
-    function isIconEffectBound(combo) {
-        const effs = comboEffects(combo);
-        for (const e of CURE_DISEASE) if (effs.has(e)) return true;
-        for (const e of FORTIFY_BARTER) if (effs.has(e)) return true;
-        for (const e of FORTIFY_SPEED) if (effs.has(e)) return true;
-        for (const e of BECOME_ETHEREAL) if (effs.has(e)) return true;
-        for (const e of FORTIFY_ARMOR) if (effs.has(e)) return true;
-        for (const e of RESTORE_HEALTH) if (effs.has(e)) return true;
-        for (const e of RESTORE_MAGICKA) if (effs.has(e)) return true;
-        for (const e of RESTORE_STAMINA) if (effs.has(e)) return true;
-        for (const e of FORTIFY_HEALTH) if (effs.has(e)) return true;
-        for (const e of FORTIFY_STAMINA) if (effs.has(e)) return true;
-        for (const e of FORTIFY_MAGICKA) if (effs.has(e)) return true;
-        return false;
-    }
-
-    /**
      * Индекс «обычной» иконки (0..POTION_ICON_COUNT-1).
      * Если пользователь выбрал вручную — берём его, иначе — хеш.
      * @param {Array} combo
@@ -373,58 +338,45 @@
 
     /**
      * Путь к иконке для комбинации.
+     * Проходит по POTION_ICONS в порядке приоритета и возвращает первую
+     * подходящую иконку. Если ни одна не подошла — обычная по хешу.
      * @param {Array} combo
      * @returns {string}
      */
     function getPotionIcon(combo) {
         const effs = comboEffects(combo);
 
-        // 1. Cure Disease
-        for (const e of CURE_DISEASE) {
-            if (effs.has(e)) return "img/potionCure.jpg";
+        for (const rule of POTION_ICONS) {
+            for (const eff of rule.effects) {
+                if (effs.has(eff)) return rule.icon;
+            }
         }
-        // 2. Fortify Barter
-        for (const e of FORTIFY_BARTER) {
-            if (effs.has(e)) return "img/potionBarter.jpg";
-        }
-        // 3. Fortify Speed
-        for (const e of FORTIFY_SPEED) {
-            if (effs.has(e)) return "img/potionSpeed.jpg";
-        }
-        // 4. Become Ethereal
-        for (const e of BECOME_ETHEREAL) {
-            if (effs.has(e)) return "img/potionEthereal.jpg";
-        }
-        // 5. Fortify Armor Rating
-        for (const e of FORTIFY_ARMOR) {
-            if (effs.has(e)) return "img/potionArmor.jpg";
-        }
-        // 6. Restore Health
-        for (const e of RESTORE_HEALTH) {
-            if (effs.has(e)) return "img/potionH.jpg";
-        }
-        // 7. Restore Magicka
-        for (const e of RESTORE_MAGICKA) {
-            if (effs.has(e)) return "img/potionM.jpg";
-        }
-        // 8. Restore Stamina
-        for (const e of RESTORE_STAMINA) {
-            if (effs.has(e)) return "img/potionS.jpg";
-        }
-        // 9. Fortify Health / Health Regeneration
-        for (const e of FORTIFY_HEALTH) {
-            if (effs.has(e)) return "img/potionHF.jpg";
-        }
-        // 10. Fortify Stamina / Stamina Regeneration
-        for (const e of FORTIFY_STAMINA) {
-            if (effs.has(e)) return "img/potionSF.jpg";
-        }
-        // 11. Fortify Magicka / Magicka Regeneration
-        for (const e of FORTIFY_MAGICKA) {
-            if (effs.has(e)) return "img/potionMF.jpg";
-        }
-        // 12. Обычная иконка по хешу (или пользовательскому выбору)
+        // Обычная иконка по хешу (или пользовательскому выбору)
         return `img/potion${getPotionIconIndex(combo) + 1}.jpg`;
+    }
+
+    /**
+     * Привязана ли иконка к эффекту (нельзя менять вручную).
+     * Определяется по результату getPotionIcon: если это не potionN.jpg,
+     * значит иконка задана эффектом.
+     * @param {Array} combo
+     * @returns {boolean}
+     */
+    function isIconEffectBound(combo) {
+        const icon = getPotionIcon(combo);
+        return !/\/potion\d+\.jpg$/.test(icon);
+    }
+
+    /**
+     * Привязана ли иконка к эффекту (нельзя менять вручную).
+     * Определяется по результату getPotionIcon: если это не potionN.jpg,
+     * значит иконка задана эффектом.
+     * @param {Array} combo
+     * @returns {boolean}
+     */
+    function isIconEffectBound(combo) {
+        const icon = getPotionIcon(combo);
+        return !/\/potion\d+\.jpg$/.test(icon);
     }
 
     /**
