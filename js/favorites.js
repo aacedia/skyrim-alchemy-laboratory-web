@@ -10,7 +10,7 @@
     const ICONS_KEY = "alchemy_potion_icons";
 
     // Количество «обычных» иконок: img/potion1.jpg ... img/potion10.jpg
-    const POTION_ICON_COUNT = 10;
+    const POTION_ICON_COUNT = 17;
 
     // favorites: Set<string> — ключи связок
     // Ключ связки: отсортированные FormID через "|"
